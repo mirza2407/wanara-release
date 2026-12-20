@@ -1,0 +1,23 @@
+{
+  "name": "WANARA 1.0 Beta | Simulasi",
+  "short_name": "WANARA",
+  "description": "Latihan lokal dengan data sintetis",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#102c24",
+  "lang": "id",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
