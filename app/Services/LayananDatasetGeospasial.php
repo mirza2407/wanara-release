@@ -23,7 +23,9 @@ class LayananDatasetGeospasial
     /** @return array<string, mixed> */
     public function metadata(): array
     {
-        return json_decode(file_get_contents(public_path('data/bromo-metadata.json')), true, flags: JSON_THROW_ON_ERROR);
+        $file = storage_path('app/private/acuan/bromo-metadata.json');
+
+        return is_file($file) ? json_decode(file_get_contents($file), true, flags: JSON_THROW_ON_ERROR) : [];
     }
 
     public function impor(?UploadedFile $csv, ?UploadedFile $wilayah): void

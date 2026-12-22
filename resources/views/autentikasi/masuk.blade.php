@@ -36,6 +36,7 @@
             <button class="aksi" type="submit">Masuk</button>
         </form>
         <a class="aksi garis" href="{{ route('daftar-petugas') }}">Daftar sebagai petugas</a>
+        <a class="tautan-akun" href="{{ route('auth.google') }}">Masuk dengan Google</a>
     @endauth
 </section>
 @endsection

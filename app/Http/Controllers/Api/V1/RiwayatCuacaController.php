@@ -46,7 +46,7 @@ class RiwayatCuacaController extends Controller
 
     protected function directory(): string
     {
-        return base_path('WANARA-Data/webgis/phase62/v1');
+        return storage_path('app/private/riwayat/v1');
     }
 
     private function readPeriod(string $period, array $codes): array

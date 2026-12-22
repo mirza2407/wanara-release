@@ -1,13 +1,35 @@
 <?php
 
-// Nomor, daerah dan kode simulasi. Argosari hanya contoh pencarian.
-$desa = [];
-for ($n = 1; $n <= 30; $n++) {
-    $nama = $n === 16 ? 'Argosari' : sprintf('Desa Uji %02d', $n);
-    $desa[$n] = [
-        'kode' => sprintf('DS-FEED%08X', $n),
-        'wilayah' => 'Kabupaten Uji|Sektor '.(1 + intdiv($n - 1, 6)).'|'.$nama,
-    ];
-}
-
-return $desa;
+// Registri WANARA. OBJECTID berlaku untuk keluarga dataset ini, bukan kode resmi pemerintah.
+return [
+    1909 => ['kode' => 'DS-79DC10254811', 'wilayah' => 'Malang|Ampelgading|Tamansari'],
+    2342 => ['kode' => 'DS-EC866F76CFEF', 'wilayah' => 'Malang|Poncokusumo|Poncokusumo'],
+    2357 => ['kode' => 'DS-D73BB5FA208C', 'wilayah' => 'Malang|Poncokusumo|Gubugklakah'],
+    2414 => ['kode' => 'DS-74D08819EF1F', 'wilayah' => 'Malang|Jabung|Taji'],
+    2944 => ['kode' => 'DS-CBB693F51CF4', 'wilayah' => 'Malang|Poncokusumo|Ngadas'],
+    3173 => ['kode' => 'DS-05225FBA6EF5', 'wilayah' => 'Pasuruan|Tosari|Kandangan'],
+    3228 => ['kode' => 'DS-DDEEF6950D99', 'wilayah' => 'Pasuruan|Tosari|Mororejo'],
+    3231 => ['kode' => 'DS-051FED5843F3', 'wilayah' => 'Pasuruan|Tutur|Ngadirejo'],
+    3232 => ['kode' => 'DS-BE6F3C9E39C9', 'wilayah' => 'Pasuruan|Tosari|Ngadiwono'],
+    3317 => ['kode' => 'DS-99DD8D34629C', 'wilayah' => 'Pasuruan|Tosari|Tosari'],
+    3336 => ['kode' => 'DS-28EA5CE551FD', 'wilayah' => 'Pasuruan|Tosari|Wonokitri'],
+    3379 => ['kode' => 'DS-77366012034C', 'wilayah' => 'Pasuruan|Tosari|Podokoyo'],
+    8206 => ['kode' => 'DS-520643CAA364', 'wilayah' => 'Probolinggo|Sumber|Ledokombo'],
+    8207 => ['kode' => 'DS-62CD03632A68', 'wilayah' => 'Probolinggo|Sumber|Pandansari'],
+    8209 => ['kode' => 'DS-D444B92851DC', 'wilayah' => 'Probolinggo|Sumber|Sumberanom'],
+    8214 => ['kode' => 'DS-F5D3987B5008', 'wilayah' => 'Probolinggo|Sumber|Wonokerso'],
+    8218 => ['kode' => 'DS-DA3F81857BDF', 'wilayah' => 'Probolinggo|Sukapura|Ngadirejo'],
+    8221 => ['kode' => 'DS-810D00D36BBF', 'wilayah' => 'Probolinggo|Sukapura|Wonokerto'],
+    8224 => ['kode' => 'DS-2DC17AFCDB65', 'wilayah' => 'Probolinggo|Sukapura|Ngadas'],
+    8227 => ['kode' => 'DS-200A73FB7EC8', 'wilayah' => 'Probolinggo|Sukapura|Jetak'],
+    8228 => ['kode' => 'DS-0181AAC3E3C6', 'wilayah' => 'Probolinggo|Sukapura|Ngadisari'],
+    8231 => ['kode' => 'DS-AD1C2C028EE5', 'wilayah' => 'Probolinggo|Sukapura|Wonotoro'],
+    8255 => ['kode' => 'DS-BB43FC4335E5', 'wilayah' => 'Probolinggo|Sukapura|Sariwani'],
+    8419 => ['kode' => 'DS-E6A6755D220B', 'wilayah' => 'Lumajang|Senduro|Senduro'],
+    8439 => ['kode' => 'DS-038D19514682', 'wilayah' => 'Lumajang|Senduro|Argosari'],
+    8455 => ['kode' => 'DS-ADA9B064C04D', 'wilayah' => 'Lumajang|Senduro|Ranupani'],
+    8472 => ['kode' => 'DS-65BC086A0B82', 'wilayah' => 'Lumajang|Senduro|Burno'],
+    8473 => ['kode' => 'DS-3649E917F3FC', 'wilayah' => 'Lumajang|Pasrujambe|Jambekumbu'],
+    8476 => ['kode' => 'DS-833405398C35', 'wilayah' => 'Lumajang|Senduro|Kandangtepus'],
+    8481 => ['kode' => 'DS-ACB9A0F42D5C', 'wilayah' => 'Lumajang|Pasrujambe|Pasrujambe'],
+];

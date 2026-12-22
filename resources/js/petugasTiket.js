@@ -1,17 +1,17 @@
 import L from 'leaflet';
-import { dataAcuan, pasangAcuan } from './acuan';
 import { layerWisata } from './wilayah';
 
 // The same local administrative layer serves the officer's point and the admin overview.
 // No tile request to a third party is needed to display a private location.
-export default function petaKerja(titik = null, acuan = true) {
+export default function petaKerja(titik = null) {
     let peta, batas, nama, pengamat, permintaan, wisata, jalan;
     return {
         memuat: true, gagal: false, info: '',
         jalanAktif: false, wisataAktif: false, statusWisata: '', gagalJalan: false,
         petaJalan() {
             if (!jalan) {
-                jalan = L.layerGroup();
+                jalan = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { referrerPolicy: 'origin',maxNativeZoom: 18})
+                    .on('tileerror', () => { this.gagalJalan = true; });
             }
             this.gagalJalan = false;
             this.jalanAktif = !this.jalanAktif;
@@ -40,12 +40,12 @@ export default function petaKerja(titik = null, acuan = true) {
                 peta = L.map(this.$refs.kanvas, {
                     attributionControl: false, scrollWheelZoom: false, zoomControl: false,
                     zoomSnap: 0.25, zoomAnimation: false, fadeAnimation: false,
-                }).setView(titik || [-7.965,112.968], titik ? (acuan ? 11.5 : 13) : 10);
+                }).setView(titik || [-7.965,112.968], titik ? 13 : 10);
                 L.control.zoom({ position: 'topright', zoomInTitle: 'Perbesar', zoomOutTitle: 'Perkecil' }).addTo(peta);
                 if (titik) {
                     L.marker(titik, { title: 'Titik laporan', keyboard: false,
                         icon: L.divIcon({ className:'penanda-tugas', iconSize:[32,32], iconAnchor:[16,32],
-                            html:'<svg width="32" height="34" viewBox="0 0 32 34" aria-hidden="true"><g transform="translate(16 15) scale(0.8)"><path d="M0 21 -11 10 C-19 2 -16 -15 0 -15 S19 2 11 10 Z" fill="#102c24" stroke="white" stroke-width="2" stroke-linejoin="round"/><circle r="6" fill="white"/></g></svg>' }),
+                            html:'<svg viewBox="0 0 32 34" width="32" height="34" aria-hidden="true"><path d="M16 32Q3 20 3 14a13 13 0 0 1 26 0q0 6-13 18Z" fill="#102c24" stroke="white" stroke-width="2"/><circle cx="16" cy="14" r="5" fill="#fff"/></svg>' }),
                     }).addTo(peta);
                 }
                 batas = L.featureGroup().addTo(peta);
@@ -61,13 +61,6 @@ export default function petaKerja(titik = null, acuan = true) {
             permintaan = new AbortController();
             const waktu = setTimeout(() => permintaan.abort(), 15000);
             try {
-                if (acuan) {
-                    const sumber = await dataAcuan();
-                    if (permintaan.signal.aborted) return;
-                    pasangAcuan(peta, sumber, ()=>{ this.info='Relief tidak tersedia'; }, titik);
-                    this.info = 'BPS / HDX · April 2020 · Copernicus';
-                    return;
-                }
                 const hasil = await fetch('/api/v1/zones', {
                     cache:'no-store', headers:{ Accept:'application/json' }, signal:permintaan.signal,
                 });
@@ -86,7 +79,7 @@ export default function petaKerja(titik = null, acuan = true) {
                     }}).bindTooltip(teks, {sticky:true}).addTo(batas);
                 }
                 if (!titik && batas.getBounds().isValid()) peta.fitBounds(batas.getBounds(), {padding:[14,14]});
-                this.info = daftar.length ? 'Batas sintetis · Simulasi' : 'Batas desa belum tersedia';
+                this.info = daftar.length ? 'Batas desa · Lapak GIS 2024' : 'Batas desa belum tersedia';
                 this.label = () => {
                     nama.clearLayers();
                     const tempat = [];

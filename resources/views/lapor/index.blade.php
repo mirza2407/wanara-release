@@ -10,7 +10,10 @@
     $opsi = [
         'tiket' => $sukses?->only(['nomor_tiket', 'label_lokasi', 'jenis_temuan', 'status_tiket']),
         'statusUrl' => $statusUrl, 'buktiUrl' => route('lapor.bukti', [], false),
-        'jenis' => $jenis, 'kuota' => $batasLaju,
+        'zonas' => $sukses ? [] : $zonas, 'jenis' => $jenis,
+        'lat' => $zonaPilihan?->titik_tengah_lat ?? -7.965,
+        'lng' => $zonaPilihan?->titik_tengah_lng ?? 112.968,
+        'pusatDesa' => (bool) $zonaPilihan, 'kuota' => $batasLaju,
         'demo' => (bool) session('mode_demo'),
     ];
 @endphp
@@ -20,7 +23,7 @@
         <div class="kepala-lapor">
             <div>
                 <h1>Lapor Asap atau Api</h1>
-                <p>Gunakan titik dan foto rekaan. Laporan latihan tidak memanggil bantuan.</p>
+                <p>Tandai lokasi temuan untuk diperiksa petugas.</p>
             </div>
             @include('lapor.darurat')
         </div>
@@ -32,22 +35,19 @@
             @csrf
             <fieldset class="pilih-titik" :disabled="terkunci">
                 <legend><span class="urutan">1</span>Titik Lokasi Temuan</legend>
-                <p id="petunjuk-titik">Ketuk peta untuk menandai temuan rekaan. GPS nonaktif.</p>
+                <p id="petunjuk-titik">Ketuk peta di lokasi asap atau api. GPS menunjukkan posisimu.</p>
+                <button class="aksi garis gps-lapor" type="button" @click="gps()" :disabled="mencari" aria-describedby="privasi-lapor">
+                    <x-ikon nama="gps"/><span x-text="mencari ? 'Mencari lokasi…' : 'Gunakan lokasi saya'"></span>
+                </button>
+                <p id="privasi-lapor" class="keterangan">WANARA memeriksa titik sebelum laporan dikirim.</p>
                 <p x-show="galatGps" x-text="galatGps" role="alert" class="salah"></p>
-                <select aria-label="Arahkan peta ke desa" class="arah-desa" x-model="pusat" @change="$nextTick(()=>arahkan())" :disabled="!siap">
-                    <option value="">Semua desa · Arahkan peta</option>
-                    <template x-for="d in daftar" :key="d.id">
-                        <option :value="d.id" x-text="d.nama+' · '+d.kecamatan+', '+d.kabupaten"></option>
-                    </template>
-                </select>
                 <div class="bidang-lapor">
                     <div id="petaMiniLapor" x-ref="peta" tabindex="0" role="region" aria-label="Peta lokasi temuan"
                         aria-describedby="petunjuk-titik cara-papan" :aria-invalid="!!galatTitik"></div>
-                    <span x-show="!dipilih" class="bidik" aria-hidden="true"></span>
-                    <span x-show="!dipilih" id="cara-papan">Geser dengan panah. Enter untuk memilih.</span>
+                    <span class="bidik" aria-hidden="true"></span>
+                    <span id="cara-papan">Gunakan panah untuk menggeser peta. Tekan Enter untuk memilih tengah peta.</span>
                 </div>
-                <a class="sumber-acuan" href="/metode#dataset">BPS / HDX · April 2020 · Relief Copernicus</a>
-                <p class="keterangan" x-show="ubinGagal">Peta belum lengkap. Muat ulang halaman untuk mencoba lagi.</p>
+                <p class="keterangan" x-show="ubinGagal">Peta dasar belum lengkap. Pastikan titiknya sebelum melanjutkan.</p>
                 <div class="titik-pilihan" role="status">
                     <x-ikon nama="pin"/>
                     <div><strong x-text="namaTitik"></strong>
@@ -57,7 +57,7 @@
                 </div>
                 <details class="data-titik" x-show="dipilih">
                     <summary>Rincian titik</summary>
-                    <p x-text="koordinat"></p>
+                    <p x-text="koordinat"></p><p x-text="wisata"></p><p x-text="riwayat"></p>
                 </details>
                 <p role="alert" class="salah" x-show="galatTitik" x-text="galatTitik"></p>
                 <button type="button" class="aksi pasti" x-show="dipilih" :class="{ 'garis': pasti }" x-ref="pasti"

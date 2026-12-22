@@ -30,6 +30,6 @@
 @include('pantauan.statistik')
 <details class="rinci"><summary>Panduan keselamatan</summary>
     <ul class="locate-advice"><template x-for="langkah in panduan(null).langkah" :key="langkah"><li x-text="langkah"></li></template></ul>
-    <a href="{{ route('evakuasi') }}" class="tautan">Jalur evakuasi</a> · Darurat 112
+    <a href="{{ route('evakuasi') }}" class="tautan">Jalur evakuasi</a> · <a href="tel:112" class="tautan">Darurat 112</a>
 </details>
 @include('pantauan.historis')

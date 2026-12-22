@@ -14,7 +14,7 @@
         </dd></div>
         <div x-show="catatan.trim()"><dt>Keterangan</dt><dd class="teks-catatan" x-text="catatan"></dd></div>
     </dl>
-    <p x-show="!belumPasti && !pesan" class="keterangan">Simulasi saja. Laporan ini tidak memanggil bantuan.</p>
+    <p x-show="!belumPasti && !pesan" class="keterangan">Pastikan titik sesuai dengan lokasi asap atau api.</p>
     <p x-ref="pesan" class="salah" tabindex="-1" role="alert" x-text="pesan"></p>
     <div role="status" x-show="sibuk" class="proses"><span class="putar" aria-hidden="true"></span><span x-text="proses"></span></div>
     <div x-show="!sibuk" class="aksi-tinjau">

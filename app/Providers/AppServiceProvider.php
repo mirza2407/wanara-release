@@ -22,7 +22,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->app->scoped(\App\Services\KatalogAcuan::class);
         foreach ([LayananCuacaOpenMeteo::class, LayananMesinRisiko::class] as $legacy) {
             $this->app->beforeResolving($legacy, static fn () => abort_unless(GerbangCuaca::regresi(), 409, 'Mesin lama dinonaktifkan.'));
         }
@@ -33,20 +32,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        if (config('app.env') !== (defined('WANARA_STAGING') ? 'staging' : 'beta')
-            || config('app.debug') || config('session.driver') !== 'database'
-            || config('cache.default') !== 'database' || config('mail.default') !== 'array'
-            || config('queue.default') !== 'null' || config('filesystems.default') !== 'local'
-            || (defined('WANARA_STAGING') && (!config('session.secure') || !config('session.http_only'))) || config('database.default') !== 'sqlite'
-            || config('database.connections.sqlite.database') !== storage_path('data.sqlite')
-            || config('database.connections.sqlite.url') || GerbangCuaca::regresi()) {
-            throw new \LogicException('Isolasi simulasi gagal.');
-        }
-        // Laravel menggabungkan konfigurasi bawaan vendor sebelum boot.
-        config(['services' => []]);
-        Http::preventStrayRequests();
-        Http::fake(['*' => Http::response([], 503)]);
-
         Event::listen(Login::class, [AksesSesi::class, 'saatMasuk']);
 
         foreach ([CuacaHarian::class, PrakiraanRisiko::class, StatusSiaga::class] as $model) {

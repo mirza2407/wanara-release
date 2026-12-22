@@ -26,12 +26,7 @@ class PantauanController extends Controller
      */
     public function __invoke(GerbangCuaca $layananCuaca): View
     {
-        // The geographic catalogue never queries exercise zones or tickets.
-        if (request()->query('mode') !== 'latihan') {
-            return view('pantauan.jelajah', ['katalog' => true]);
-        }
-
-        // Only the training view may load simulated zones.
+        // 1. Ambil 30 desa hasil analisis satelit (zona BRM lama tidak ditampilkan)
         $zonas = Zona::desa()->with([
             'risikoTerbaru',
             'siagaAktif',

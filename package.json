@@ -4,7 +4,8 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "test:demo": "node tests/demo.mjs"
+        "dev": "vite",
+        "test:pantauan": "playwright test --config=tests/Browser/playwright.config.js"
     },
     "devDependencies": {
         "@playwright/test": "^1.66.0",

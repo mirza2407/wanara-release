@@ -35,15 +35,7 @@ final class AntreanLaporan
         };
         if ($request->filled('q')) {
             $kata = '%'.str_replace(' ', '%', $filter['q']).'%';
-            $acuan = [];
-            foreach (app(KatalogAcuan::class)->daftar() as $id => $desa) {
-                $nama = implode(' ', [$desa['nama'], $desa['alias'] ?? '', $desa['kecamatan'], $desa['kabupaten'], $id]);
-                if (stripos($nama, trim($filter['q'])) !== false) {
-                    $acuan[] = KatalogAcuan::PREFIX.$id;
-                }
-            }
             $query->where(fn ($q) => $q->where('nomor_tiket', 'like', $kata)
-                ->orWhereIn('status_lokasi', $acuan)
                 ->orWhere('jenis_temuan', 'like', $kata)
                 ->orWhereHas('zona', fn ($z) => $z->where('nama', 'like', $kata)));
         }

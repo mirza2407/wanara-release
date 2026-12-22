@@ -14,13 +14,7 @@
 </head>
 @php($areaAdmin = $areaAdmin ?? false)
 <body class="{{ $areaAdmin ? 'app-shell' : 'publik' }} {{ request()->routeIs('pantauan') ? 'ruang-peta' : '' }}" x-data="{ menuBuka: false }" @keydown.escape.window="menuBuka = false">
-@if($katalog ?? false)
-<div class="mode-peta" role="note">Peta April 2020 · Laporan hanya SIMULASI</div>
-@elseif(request()->routeIs('pantauan'))
-<div class="mode-peta" role="note">SIMULASI · Peta latihan <a href="{{ route('pantauan') }}">Kembali ke desa asli</a></div>
-@else
-<div role="note" style="position:sticky;top:0;z-index:20;flex:none;text-align:center;background:#713b10;color:#fff;font:bold 11px/20px sans-serif;letter-spacing:.04em">SIMULASI · Laporan dan tindakan latihan</div>
-@endif
+    <div role="note" style="text-align:center;background:#713b10;color:white;flex:none;font:bold 11px/20px sans-serif">EVALUASI · Laporan tidak memanggil bantuan</div>
     <a class="skip-link" href="#konten-utama">Lewati navigasi</a>
     @if(!$areaAdmin)
         @include('komponen.nav-publik')
@@ -57,6 +51,7 @@
             <div class="workspace-label"><span class="workspace-symbol">B</span><div>Kawasan Bromo<small>{{ $areaAdmin ? 'Administrasi & koordinasi' : 'Pemantauan kebakaran lahan' }}</small></div></div>
             @include('komponen.navigasi', ['areaAdmin' => $areaAdmin])
             <div class="sidebar-bottom">
+                <a href="{{ route('demo') }}" class="sidebar-demo"><span>Mode demo</span><span aria-hidden="true">↗</span><small>Uji skenario tanpa mengubah observasi.</small></a>
                 <div class="sidebar-footnote">WANARA / Bromo<br>Know the Risk. Protect the Forest.</div>
             </div>
         </aside>
@@ -65,7 +60,7 @@
             @include('komponen.pesan')
             <details class="provenance-notice">
                 <summary><span class="context-dot"></span>Asal data: batas administrasi dari lampiran · data operasional perlu verifikasi <span aria-hidden="true">＋</span></summary>
-                <p>Peta sintetis untuk latihan.</p>
+                <p>Batas peta berasal dari Bromo.zip (atribut Lapak GIS - 2024), bukan batas resmi TNBTS. Cuaca, risiko, titik panas, sumber air, dan jalur yang tersimpan belum memiliki bukti asal observasi; jangan menganggapnya sebagai kondisi aktual. Hasil GEE ditampilkan hanya setelah CSV dan poligon diimpor; analisis historis tidak menunjukkan keadaan saat ini. <a href="{{ route('metode') }}#dataset">Periksa sumber & dataset</a>.</p>
             </details>
             <div class="page-content">@yield('konten')</div>
             <footer class="app-footer"><span>WANARA · Kawasan Bromo</span><a href="{{ route('metode') }}#dataset">Sumber data & keterbatasan ↗</a></footer>
@@ -78,6 +73,9 @@
         <button type="button" @click="menuBuka = !menuBuka" :aria-expanded="menuBuka" aria-controls="navigasi-aplikasi">Menu</button>
     </nav>
     @endif
+    @unless(request()->routeIs('lapor.index'))
+        @include('komponen.empty-state-offline')
+    @endunless
     @stack('scripts')
 </body>
 </html>

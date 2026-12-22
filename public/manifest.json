@@ -1,7 +1,7 @@
 {
-  "name": "WANARA 1.0 Beta | Simulasi",
+  "name": "WANARA — Pantauan Kebakaran Bromo",
   "short_name": "WANARA",
-  "description": "Latihan lokal dengan data sintetis",
+  "description": "Know the Risk. Protect the Forest. Peta kerawanan dan pelaporan kebakaran Kawasan Bromo Tengger Semeru",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -10,7 +10,9 @@
   "theme_color": "#102c24",
   "lang": "id",
   "categories": [
-    "education"
+    "weather",
+    "utilities",
+    "government"
   ],
   "icons": [
     {

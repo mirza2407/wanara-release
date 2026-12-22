@@ -19,15 +19,7 @@ class LaporanAsap extends Model
     protected static function booted(): void
     {
         static::addGlobalScope('operasional', function (Builder $query) {
-            // Existing RC03 evaluator tickets use the legacy discriminator.
-            // New exercise tickets must never enter an operational source query.
-            $query->where(function (Builder $q) {
-                $q->where('sumber', 'aktual')
-                    ->orWhere(function (Builder $latihan) {
-                        $latihan->where('sumber', 'demo')->whereNull('zona_id')
-                            ->where('status_lokasi', 'like', 'latihan:%');
-                    });
-            })->where('nomor_tiket', 'not like', 'LP-DEMO-%');
+            $query->where('sumber', 'aktual')->where('nomor_tiket', 'not like', 'LP-DEMO-%');
         });
     }
 
@@ -134,10 +126,6 @@ class LaporanAsap extends Model
 
     public function getLabelLokasiAttribute(): string
     {
-        if (str_starts_with((string) $this->status_lokasi, \App\Services\KatalogAcuan::PREFIX)) {
-            return app(\App\Services\KatalogAcuan::class)->label($this->status_lokasi);
-        }
-
         return $this->zona?->nama ?? match ($this->status_lokasi) {
             'di_luar_cakupan' => 'Di luar wilayah pemantauan',
             'batas','tumpang_tindih' => 'Perlu verifikasi batas desa',

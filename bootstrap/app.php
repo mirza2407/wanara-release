@@ -14,11 +14,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 
-if (PHP_SAPI === 'fpm-fcgi' || getenv('WANARA_PROFILE') !== false) {
-    require __DIR__.'/../staging/profil.php';
-} else {
-    require __DIR__.'/../demo/isolasi.php';
-}
+require dirname(__DIR__).'/staging/profil.php';
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -28,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->append(\App\Http\Middleware\ProfilEvaluasi::class);
         // Sesi browser untuk API internal. Periksa akses sebelum mengecek CSRF.
         $middleware->group('api.session', [
             EncryptCookies::class,

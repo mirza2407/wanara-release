@@ -22,11 +22,6 @@ class LokasiController extends Controller
             'longitude' => 'required|numeric|between:-180,180',
             'akurasi_gps' => 'nullable|numeric|between:0,999999.99',
         ])->validate();
-        if ($request->json('peta') === 'acuan') {
-            $acuan = app(\App\Services\KatalogAcuan::class)->cari($input['latitude'], $input['longitude']);
-
-            return response()->json(['data' => $acuan])->header('Cache-Control', 'no-store, private');
-        }
         $hasil = $lokasi->cari($input['latitude'], $input['longitude'], $input['akurasi_gps'] ?? null);
 
         return response()->json(['status' => 'sukses', 'data' => $hasil])->header('Cache-Control', 'no-store, private');

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\LaporanAsap;
+use App\Models\Zona;
 use App\Services\LayananLaporan;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
@@ -19,14 +20,23 @@ class LaporanAsapController extends Controller
      */
     public function create(Request $request, LayananLaporan $layananLaporan): View
     {
+        $zonas = Zona::desa()->select('id', 'kode', 'nama', 'titik_tengah_lat', 'titik_tengah_lng', 'poligon_geojson')->orderBy('nama')->get();
+
         $batasLaju = $layananLaporan->hitungSisaBatasLaju(
             auth()->id(),
             $request->ip()
         );
 
+        $zonaPilihan = null;
+        if ($request->filled('zona')) {
+            $zonaPilihan = $zonas->firstWhere('kode', strtoupper($request->query('zona')));
+        }
+
         return view('lapor.index', [
             'statusUrl' => session('status_url'),
+            'zonas' => $zonas,
             'batasLaju' => $batasLaju,
+            'zonaPilihan' => $zonaPilihan,
         ]);
     }
 
@@ -36,16 +46,14 @@ class LaporanAsapController extends Controller
     public function store(Request $request, LayananLaporan $layananLaporan): JsonResponse|RedirectResponse
     {
         $validated = $request->validate([
-            'latitude' => 'required|numeric|between:-8.5,-7.5',
-            'longitude' => 'required|numeric|between:112.3,113.6',
-            'akurasi_gps' => 'prohibited',
+            'latitude' => 'required|numeric|between:-90,90',
+            'longitude' => 'required|numeric|between:-180,180',
+            'akurasi_gps' => 'nullable|numeric|between:0,999999.99',
             'jenis_temuan' => 'required|in:asap_tipis,asap_tebal,api_terlihat,bekas_terbakar',
             'foto_1' => 'nullable|file|mimes:jpeg,jpg,png,webp|max:5120',
             'foto_2' => 'nullable|file|mimes:jpeg,jpg,png,webp|max:5120',
             'catatan' => 'nullable|string|max:500',
-            'zona_id' => 'prohibited',
-            'status_lokasi' => 'prohibited',
-            'desa_id' => 'prohibited',
+            'zona_id' => 'nullable|exists:zona,id',
         ], [
             'latitude.required' => 'Koordinat lintang lokasi wajib ditentukan.',
             'longitude.required' => 'Koordinat bujur lokasi wajib ditentukan.',
@@ -84,7 +92,7 @@ class LaporanAsapController extends Controller
                 return response()->json([
                     'success' => true,
                     'pesan' => "Tiket {$laporan->nomor_tiket} dibuat.".($laporan->petugas_diberi_tahu ? ' Petugas sudah diberi tahu.' : ' Laporan masuk antrean petugas.'),
-                    'data' => $laporan->only(['nomor_tiket', 'status_tiket', 'jenis_temuan', 'label_lokasi']),
+                    'data' => $laporan,
                 ], 201);
             }
 
@@ -143,8 +151,8 @@ class LaporanAsapController extends Controller
     public function foto(LaporanAsap $laporan, string $urutan)
     {
         $path = $laporan->getAttribute('foto_'.$urutan);
-        abort_unless(is_string($path) && preg_match('~^laporan-privat/[a-zA-Z0-9]+\.(jpg|jpeg|png|webp|heic)$~iD', $path), 404);
-        $disk = Storage::disk('local');
+        abort_unless(is_string($path) && preg_match('~^(laporan-privat|laporan)/[a-zA-Z0-9]+\.(jpg|jpeg|png|webp|heic)$~iD', $path), 404);
+        $disk = Storage::disk(str_starts_with($path, 'laporan-privat/') ? 'local' : 'public');
         abort_unless($disk->exists($path), 404);
 
         return $disk->response($path, null, [

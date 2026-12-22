@@ -2,15 +2,16 @@
 @import 'leaflet/dist/leaflet.css';
 
 @import 'tailwindcss';
+@import '../../node_modules/preline/variants.css';
 @import './publik.css';
 @import './lapor.css';
 @import './internal.css';
-@import './jelajah.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../views/**/*.blade.php';
 @source '../js/**/*.js';
+@source '../../node_modules/preline/dist/*.js';
 
 :root {
     /* -------------------------------------------------------------------------

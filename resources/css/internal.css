@@ -264,10 +264,3 @@ html.mode-terang-tinggi body.internal { --ink: #000; --ink-muted: #12261d; --for
 @media (min-width:760px) {
     .internal .tautan-siaran a[href="#pratinjau"] { display:none; }
 }
-
-.cari-acuan {display:grid;gap:8px;margin:18px 0;font-weight:600}
-.cari-acuan input {width:100%;padding:12px;min-height:46px;border:1px solid #78978a;border-radius:10px}
-.baris-acuan {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;border-top:1px solid #d4e0dc;color:#174e40}
-.baris-acuan small {display:block;color:#405c54}
-.baris-acuan svg {width:20px;height:20px}
-.baris-acuan:not([style*="display: none"]) ~ .hasil-wilayah {display:none}

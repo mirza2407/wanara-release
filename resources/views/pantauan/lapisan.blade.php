@@ -27,14 +27,19 @@
                 </select></label>
             </div>
             <div class="aksi-periode"><span x-text="periode()"></span><button type="button" class="tautan" @click="resetRiwayat()">Atur ulang</button></div>
-            <p>Arsip cuaca tidak disertakan dalam simulasi.</p>
+            <p>Data berakhir November 2026. Bandingkan periode dengan cakupan setara.</p>
         </div>
         <div x-show="tema === 'kelas'" x-cloak>
             <label><input type="checkbox" x-model="lapisan.desa" @change="aturLapisan('desa')">Kerawanan historis desa</label>
-            <p>Data acuan 29 Agustus 2023 tidak disertakan.</p>
+            <p>Acuan 29 Agustus 2023. Kondisi hari ini bisa berbeda.</p>
         </div>
         <label><input type="checkbox" aria-label="Bahaya cuaca terkini" disabled>Cuaca terkini belum tersedia</label>
-        <p>Peta sintetis tanpa ubin eksternal.</p>
+        <h3>Peta dasar</h3>
+        <div class="pilihan" role="group" aria-label="Peta dasar">
+            @foreach(['topografi'=>'Topografi','jalan'=>'Jalan'] as $k=>$label)
+                <button type="button" @click="gantiPeta('{{ $k }}')" :aria-pressed="petaDasar === '{{ $k }}'">{{ $label }}</button>
+            @endforeach
+        </div>
         <h3>Kejadian dan peringatan</h3>
         <label><input type="checkbox" x-model="lapisan.panas" @change="aturLapisan('panas')">Anomali panas satelit</label>
         <p>Lingkaran merah menunjukkan deteksi panas 72 jam terakhir. Kebakaran perlu dikonfirmasi. Tanpa deteksi pun kebakaran bisa terjadi.</p>
@@ -49,7 +54,7 @@
             @if($k==='wisata')<p role="status" x-text="statusWisata"></p>@endif
         @endforeach
         <p>Kamera ungu menandai tempat wisata terverifikasi. Data air dan logistik perlu dikonfirmasi.</p>
-        <p>Batas simulasi tidak mewakili wilayah asli.</p>
+        <p>Batas administrasi dari Lapak GIS 2024, bukan batas resmi TNBTS.</p>
         <a class="tautan" href="{{ route('metode') }}#dataset">Sumber dan batasan data</a>
         <section class="historical-analysis" x-show="analisis.length" x-cloak><div class="section-heading"><div><h2>Analisis historis GEE</h2><p>Nilai dari CSV yang diunggah pengelola; belum diverifikasi independen. Hotspot adalah jumlah deteksi piksel, bukan jumlah kejadian.</p></div></div><template x-for="(baris, index) in analisis" :key="index"><div class="analysis-result"><h3><span x-text="baris.Lokasi"></span> · <span x-text="baris.Tanggal_Kebakaran"></span></h3><dl class="analysis-metrics"><template x-for="kolom in kolomAnalisis" :key="kolom[0]"><div><dt x-text="kolom[1]"></dt><dd><span x-text="formatAngka(baris[kolom[0]])"></span> <small x-text="kolom[2]"></small></dd></div></template></dl></div></template></section>
     </div>

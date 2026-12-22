@@ -28,7 +28,7 @@
                     <x-ikon nama="alert"/><span>Siaga 1 · {{ $z->nama }}<small>{{ $z->siagaAktif->disetujui_pada?->timezone('Asia/Jakarta')->locale('id')->translatedFormat('j M Y, H.i') ?? 'Waktu belum tercatat' }} WIB</small></span>
                 </a>
             @empty
-                <p>Penerbitan peringatan dinonaktifkan.</p>
+                <p>Tidak ada peringatan resmi aktif.</p>
             @endforelse
         </section>
         <section class="bidang wilayah-kerja">
@@ -40,12 +40,12 @@
 <section class="bidang blok-kerja">
     <h2>Ketersediaan data</h2>
     <div class="sumber-kerja">
-        <div><x-ikon nama="layers"/><div><strong>Kerawanan historis</strong><p>Ringkasan belum tersedia</p></div></div>
+        <div><x-ikon nama="layers"/><div><strong>Kerawanan historis</strong><p>{{ $jumlahHistoris }} desa dengan kelas historis</p></div></div>
         <div><x-ikon nama="cloud"/><div><strong>Bahaya cuaca</strong><p>Ditahan · Bukti sumber belum lengkap</p></div></div>
         <div><x-ikon nama="asap_tebal"/><div><strong>Anomali panas · 7 hari</strong><p>{{ $anomali ? $anomali.' catatan · Belum terverifikasi' : 'Cakupan pengamatan belum diketahui' }}</p></div></div>
     </div>
     <details class="buka-kerja" @if($hanyaPerluTinjauan) open @endif>
-        <summary>Data simulasi per wilayah latihan</summary>
+        <summary>Tinjauan Prediksi Risiko per desa</summary>
         <p>FDI menunjukkan indeks bahaya cuaca. Nilai yang ditahan tidak menentukan keputusan resmi.</p>
         <a class="teks" href="{{ route('admin.tinjauan',['perlu_tinjauan'=>$hanyaPerluTinjauan ? 0 : 1]) }}">{{ $hanyaPerluTinjauan ? 'Semua desa' : 'Hanya yang perlu tinjauan cuaca' }}</a>
         @forelse($zonas as $z)

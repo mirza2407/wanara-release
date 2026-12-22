@@ -1,15 +1,6 @@
 WANARA | Third-party notices
 
-Indonesia - Subnational Administrative Boundaries, COD-AB v01 ADM4
-BPS Indonesia via OCHA ROAP / HDX. April 2020 reference.
-https://data.humdata.org/dataset/cod-ab-idn
-CC BY 3.0 IGO https://creativecommons.org/licenses/by/3.0/igo/
-WANARA selected 30 villages, rounded coordinates, normalized rings and added labels.
-
-Relief produced using Copernicus WorldDEM™-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
-Organisasi yang bertanggung jawab atas program Copernicus berdasarkan hukum atau pelimpahan wewenang tidak menanggung tanggung jawab apa pun atas penggunaan Copernicus WorldDEM™-90. Tidak ada pengesahan resmi terhadap WANARA. Pengguna yang membagikan ulang relief wajib meneruskan ketentuan lisensi, atribusi dan penafian ini.
-https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf#page=19
-
+No geographic or weather data is bundled with this source package. Supply the source-specific credits and terms before enabling any data layer.
 
 The following terms concern the named third-party components only.
 They do not grant a separate license to WANARA code, images or data.

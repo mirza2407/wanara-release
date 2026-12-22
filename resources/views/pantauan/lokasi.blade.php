@@ -38,6 +38,6 @@
                 <ul class="locate-advice">
                     <template x-for="langkah in panduan(null).langkah" :key="langkah"><li x-text="langkah"></li></template>
                 </ul>
-                <div class="locate-actions"><a href="{{ route('lapor.index') }}" class="primary-button">Lapor asap</a>Darurat 112</div>
+                <div class="locate-actions"><a href="{{ route('lapor.index') }}" class="primary-button">Lapor asap</a><a href="tel:112" class="outline-button">Darurat 112</a></div>
             </div></template>
         </div>

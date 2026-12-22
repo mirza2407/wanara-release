@@ -55,12 +55,12 @@ Route::get('/lapor/status/{kode}', [LaporanAsapController::class, 'status'])->mi
 // Autentikasi & Masuk (§7.9)
 Route::get('/masuk', [AutentikasiController::class, 'tampilMasuk'])->name('masuk')->middleware('cache.headers:private;no_store');
 Route::get('/login', fn () => redirect()->route('masuk'))->name('login');
-Route::post('/masuk', [AutentikasiController::class, 'masuk'])->name('masuk.post')->middleware(['throttle:5,1,akses-beta-']);
+Route::post('/masuk', [AutentikasiController::class, 'masuk'])->name('masuk.post')->middleware(['throttle:5,1,akses-wanara-']);
 Route::post('/keluar', [AutentikasiController::class, 'keluar'])->name('keluar');
 
 // Pendaftaran Petugas Dinas TNBTS
 Route::get('/daftar-petugas', [AutentikasiController::class, 'tampilDaftarPetugas'])->name('daftar-petugas')->middleware('cache.headers:private;no_store');
-Route::post('/daftar-petugas', [AutentikasiController::class, 'daftarPetugas'])->name('daftar-petugas.post')->middleware(['throttle:5,1,akses-beta-']);
+Route::post('/daftar-petugas', [AutentikasiController::class, 'daftarPetugas'])->name('daftar-petugas.post')->middleware(['throttle:5,1,akses-wanara-']);
 
 // Google OAuth
 Route::get('/auth/google', [GoogleOAuthController::class, 'redirect'])->name('auth.google');

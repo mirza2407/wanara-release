@@ -33,7 +33,7 @@
         @include('internal.menu')
     </dialog>
     <div class="ruang">
-        <div role="note" style="position:sticky;top:0;z-index:20;flex:none;text-align:center;background:#713b10;color:#fff;font:bold 11px/20px sans-serif;letter-spacing:.04em">SIMULASI · Laporan dan tindakan latihan</div>
+    <div role="note" style="text-align:center;background:#713b10;color:white;flex:none;font:bold 11px/20px sans-serif">EVALUASI · Laporan tidak memanggil bantuan</div>
         <header class="bilah">
             <button class="ik desktop" type="button" @click="ringkas = !ringkas" :aria-expanded="!ringkas" :aria-label="ringkas ? 'Perluas menu' : 'Perkecil menu'"><x-ikon nama="panel"/></button>
             <button class="ik genggam" type="button" @click="$refs.menu.showModal()" aria-label="Buka navigasi"><x-ikon nama="menu"/></button>

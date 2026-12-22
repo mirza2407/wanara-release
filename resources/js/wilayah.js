@@ -22,10 +22,10 @@ function fiturPoiTerbit(fitur) {
     return Number.isFinite(lng) && Math.abs(lng) <= 180 && Number.isFinite(lat) && Math.abs(lat) <= 90;
 }
 
-export async function identifikasi(latitude, longitude, akurasi_gps, peta) {
+export async function identifikasi(latitude, longitude, akurasi_gps) {
     const hasil = await baca('/api/v1/locations/resolve', {
         method: 'POST',
-        body: JSON.stringify({ latitude, longitude, akurasi_gps, peta }),
+        body: JSON.stringify({ latitude, longitude, akurasi_gps }),
     });
     const data = hasil.data;
     const poi = data.poi_terdekat;
@@ -63,7 +63,7 @@ export async function layerPoi() {
             }
             const icon = L.divIcon({
                 className: 'wanara-poi',
-                html: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14" rx="3"/><rect x="9" y="3" width="6" height="3" rx="1"/><circle cx="12" cy="13" r="4"/><circle cx="19" cy="9" r="1" fill="currentColor" stroke="none"/></svg>',
+                html: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h4l2-3h6l2 3h4v14H3z"/><circle cx="12" cy="13" r="4"/></svg>',
                 iconSize: [28, 28], popupAnchor: [0, -15],
             });
             return L.marker(lokasi, { icon, title: judul, riseOnHover: true, bubblingMouseEvents: true })

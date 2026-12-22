@@ -2,7 +2,11 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "laravel/laravel",
     "type": "project",
-    "description": "WANARA 1.0 Beta | Demonstrasi lokal",
+    "description": "WANARA | Aplikasi lengkap",
+    "keywords": [
+        "laravel",
+        "framework"
+    ],
     "license": "proprietary",
     "require": {
         "php": "^8.4",

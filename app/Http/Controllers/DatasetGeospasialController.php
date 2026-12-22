@@ -11,7 +11,7 @@ class DatasetGeospasialController extends Controller
 {
     public function index(LayananDatasetGeospasial $dataset): View
     {
-        return view('admin.dataset');
+        return view('admin.dataset', ['metadata' => $dataset->metadata(), 'dataset' => $dataset->tersimpan()]);
     }
 
     public function store(ImportDatasetGeospasialRequest $request, LayananDatasetGeospasial $dataset): RedirectResponse

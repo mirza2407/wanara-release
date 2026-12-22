@@ -99,7 +99,7 @@ export default function riwayatCuaca() {
                 this.statusRiwayat = Object.keys(hasil).length ? '' : 'Riwayat belum tersedia.';
             } catch {
                 if (ctrl.signal.aborted) return;
-                this.statusRiwayat = 'Riwayat tidak disertakan dalam simulasi.';
+                this.statusRiwayat = 'Riwayat gagal dimuat.';
             }
             this.perbaruiGaya();
         },

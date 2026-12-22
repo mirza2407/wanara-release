@@ -114,8 +114,8 @@ export default function pantauanPeta(zonas, hotspots, sumberAir, datasetUrl, izi
                 map = L.map('petaPantauan', { center: [-7.95, 112.95], zoom: 11, zoomControl: false, zoomSnap: 0.25, zoomAnimation: !gerakDikurangi(), scrollWheelZoom: false });
                 L.control.zoom({ position: 'topright', zoomInTitle: 'Perbesar', zoomOutTitle: 'Perkecil' }).addTo(map);
                 L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
-                bases.topografi = L.layerGroup();
-                bases.jalan = L.layerGroup();
+                bases.topografi = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { referrerPolicy: 'origin', maxZoom: 17, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · SRTM, Sonny · © <a href="https://opentopomap.org/credits">OpenTopoMap</a> (<a href="https://opentopomap.org/about">CC BY-SA</a>)' });
+                bases.jalan = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { referrerPolicy: 'origin', maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' });
                 bases.topografi.on('tileerror', () => { if (this.petaDasar === 'topografi') { this.gantiPeta('jalan'); this.kesalahan = 'Peta topografi tidak tersedia. Peta jalan ditampilkan.'; } });
                 bases.jalan.on('tileerror', () => { this.kesalahan = 'Sebagian peta dasar gagal dimuat. Batas dan desa tetap dapat dilihat.'; });
                 bases.topografi.addTo(map);
@@ -400,11 +400,23 @@ export default function pantauanPeta(zonas, hotspots, sumberAir, datasetUrl, izi
             } finally { if (request === requests) { this.memuat = false; } }
         },
 
-
+        
         lokasiSaya() {
             this.modeSimulasiKlik = false;
             this.bersihkanLokasi();
-            this.kesalahanLokasi = 'GPS tidak tersedia dalam latihan. Pilih titik di peta.';
+            if (!window.isSecureContext || !navigator.geolocation) {
+                this.kesalahanLokasi = 'GPS tidak tersedia. Pilih titik pada peta secara manual.';
+                return;
+            }
+            const sesi = ++sesiLokasi;
+            this.memuatLokasi = true;
+            navigator.geolocation.getCurrentPosition(pos => {
+                if (sesi === sesiLokasi) this.prosesLokasi(pos.coords.latitude, pos.coords.longitude, Number.isFinite(pos.coords.accuracy) ? pos.coords.accuracy : null, 'gps');
+            }, err => {
+                if (sesi !== sesiLokasi) return;
+                this.memuatLokasi = false;
+                this.kesalahanLokasi = (err.code === 1 ? 'Izin lokasi ditolak.' : err.code === 3 ? 'Waktu pencarian habis.' : 'Lokasi tidak tersedia.') + ' Cari tujuan atau pilih di peta.';
+            }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
         },
 
         batalPosisi() {
