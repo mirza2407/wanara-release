@@ -6,7 +6,7 @@
     <div class="intro">
         <p class="lokasi"><x-ikon nama="pin"/>Bromo Tengger Semeru</p>
         <h1>Kenali risikonya.<br><em>Jaga hutannya.</em></h1>
-        <p>Coba pilih desa dan laporkan tanda asap atau api dengan data latihan.</p>
+        <p>Cari desa tujuan di peta Bromo. Coba alur pelaporan di peta latihan terpisah.</p>
         <div class="ajakan">
             <a class="aksi" href="{{ route('pantauan') }}"><x-ikon nama="map"/>Buka Pantauan</a>
             <a class="aksi garis" href="{{ route('lapor.index') }}"><x-ikon nama="report"/>Laporkan Kejadian</a>
@@ -17,8 +17,8 @@
     <h2 id="cara">Cara menggunakan WANARA</h2>
     <div>
         @foreach([
-            ['pin','Pilih wilayah','Cari Argosari atau pilih titik pada peta latihan.','pantauan'],
-            ['layers','Lihat kerawanan','Kenali riwayat desa dan periksa peringatan resmi.','metode'],
+            ['pin','Pilih wilayah','Cari desa atau pilih wilayah di peta.','pantauan'],
+            ['layers','Pahami peta','Kenali sumber dan batas informasi.','metode'],
             ['report','Laporkan temuan','Kirim lokasi dan ciri asap atau api untuk diperiksa petugas.','lapor.index']
         ] as [$ikon,$judul,$teks,$rute])
             <a href="{{ route($rute) }}"><span class="simbol"><x-ikon :nama="$ikon"/></span><span><strong>{{ $judul }} <x-ikon nama="right"/></strong>{{ $teks }}</span></a>
@@ -28,7 +28,7 @@
 <section class="cakupan">
     <div><h2>Cakupan penelitian</h2>
         <p>30 desa di Kabupaten Malang, Pasuruan, Probolinggo, dan Lumajang.</p>
-        <p>Peta latihan memakai batas sintetis. Cuaca terkini belum dapat dinilai. Ikuti arahan resmi petugas.</p>
+        <p>Batas desa mengacu pada data BPS tahun 2020. Cuaca terkini belum dapat dinilai. Ikuti arahan resmi petugas.</p>
     </div>
     <a class="aksi garis" href="{{ route('metode') }}#dataset">Pelajari sumber data <x-ikon nama="arrow"/></a>
 </section>

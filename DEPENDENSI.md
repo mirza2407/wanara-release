@@ -6,7 +6,7 @@ Inventaris ini mencatat deklarasi versi yang dikunci, termasuk dependensi pengem
 - Tim menyetujui publikasi hasil karya bersama di repositori publik, penggunaan dalam kompetisi dan penerapan aplikasi. Persetujuan ini tidak mencakup data penelitian privat, foto laporan atau materi pihak lain. Dua pin laporan dan simbol kamera wisata pada edisi ini digambar ulang dengan bentuk geometris sederhana khusus untuk WANARA. Hak dan syarat komponen pihak ketiga tetap berlaku.
 - Font Plus Jakarta Sans melalui Fontsource memakai OFL-1.1. Periksa node_modules/@fontsource-variable/plus-jakarta-sans/LICENSE. Ikon peta Leaflet berada di bawah BSD-2-Clause, lihat node_modules/leaflet/LICENSE.
 - Preline masih tercatat pada lockfile. Periksa [syarat Preline](https://preline.co/docs/license.html) termasuk Fair Use bila akan menggunakan ulang komponennya. Tema demonstrasi tidak mengimpor Preline.
-- Peta berupa poligon latihan dari demo/siapkan.php. Tidak ada ubin, POI atau geometri pihak ketiga. Lihat README untuk sumber penelitian yang dikecualikan.
+- Peta acuan menggunakan [data BPS/HDX dan relief Copernicus](GEOGRAFI.md). Peta latihan menggunakan poligon sintetis dari demo/siapkan.php. Tidak ada ubin daring atau POI asli. Lihat README untuk sumber penelitian yang dikecualikan.
 - Lisensi dan pemberitahuan PHP ada pada setiap direktori vendor setelah pemasangan. Tabel ini berasal dari metadata lockfile. Satu nama npm bisa muncul pada beberapa versi atau platform.
 
 [Pemberitahuan lisensi](public/NOTICE.txt) juga tersedia melalui /NOTICE.txt saat aplikasi berjalan. Lihat [Alpine.js](https://github.com/alpinejs/alpine/blob/main/LICENSE.md) untuk atribusi kontributor. Lisensi komponen tetap berlaku ketika aset dibangun kembali.

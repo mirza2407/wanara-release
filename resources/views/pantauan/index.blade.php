@@ -83,8 +83,8 @@
         <a class="sumber" title="Pelajari sumber dan batasan data" href="{{ route('metode') }}#dataset"><x-ikon nama="info"/>Sumber dan batasan data</a>
     </aside>
     <div id="petaPantauan" class="monitor-map" role="region" aria-label="Peta interaktif desa"></div>
-    <button type="button" class="cek-gps" :aria-label="memuatLokasi ? 'Mencari lokasi' : lokasiPengguna && jenisLokasi === 'gps' ? 'Perbarui lokasi' : 'Cek lokasi saya'" aria-describedby="privasi" @click="lokasiSaya()" :disabled="memuatLokasi">
-        <x-ikon nama="gps"/><span x-text="memuatLokasi ? 'Mencari…' : lokasiPengguna && jenisLokasi === 'gps' ? 'Perbarui lokasi' : 'Cek lokasi saya'">Cek lokasi saya</span>
+    <button type="button" class="cek-gps" aria-describedby="privasi" @click="lokasiSaya()">
+        <x-ikon nama="info"/><span>GPS nonaktif</span>
     </button>
     <div class="kendali">
         <button class="alat tombol-lapis" type="button" title="Lapisan peta" aria-label="Lapisan peta" aria-haspopup="dialog" @click="$refs.lapis.showModal()"><x-ikon nama="layers"/><span>Lapisan</span></button>
@@ -110,7 +110,7 @@
             <strong>Kerawanan historis · 29 Agu 2023</strong>
             <div>@foreach(['Rendah','Sedang','Tinggi'] as $kelas)<span><i class="risk-glyph" data-kelas="{{ $kelas }}"></i>{{ $kelas }}</span>@endforeach</div>
         </div>
-        <p id="privasi">GPS memperkirakan lokasi Anda. Titik dikirim untuk pengecekan sesaat tanpa disimpan.</p>
+        <p id="privasi">Pilih titik rekaan secara manual. GPS tidak digunakan.</p>
     </div>
     <div class="umpan">
         <div class="map-loading" x-show="memuat" role="status">Memuat batas wilayah…</div>

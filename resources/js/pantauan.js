@@ -404,19 +404,7 @@ export default function pantauanPeta(zonas, hotspots, sumberAir, datasetUrl, izi
         lokasiSaya() {
             this.modeSimulasiKlik = false;
             this.bersihkanLokasi();
-            if (!window.isSecureContext || !navigator.geolocation) {
-                this.kesalahanLokasi = 'GPS tidak tersedia. Pilih titik pada peta secara manual.';
-                return;
-            }
-            const sesi = ++sesiLokasi;
-            this.memuatLokasi = true;
-            navigator.geolocation.getCurrentPosition(pos => {
-                if (sesi === sesiLokasi) this.prosesLokasi(pos.coords.latitude, pos.coords.longitude, Number.isFinite(pos.coords.accuracy) ? pos.coords.accuracy : null, 'gps');
-            }, err => {
-                if (sesi !== sesiLokasi) return;
-                this.memuatLokasi = false;
-                this.kesalahanLokasi = (err.code === 1 ? 'Izin lokasi ditolak.' : err.code === 3 ? 'Waktu pencarian habis.' : 'Lokasi tidak tersedia.') + ' Cari tujuan atau pilih di peta.';
-            }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+            this.kesalahanLokasi = 'GPS tidak tersedia dalam latihan. Pilih titik di peta.';
         },
 
         batalPosisi() {

@@ -2,11 +2,11 @@
 
 **Kode publik · Simulasi untuk evaluasi privat**
 
-Pilih profil sesuai tujuan. Untuk hosting tim gunakan [panduan staging HTTPS](staging/PANDUAN.md) serta [alur branch](staging/BRANCH.md). Profil itu membutuhkan Nginx, PHP-FPM, akses evaluator, penyimpanan privat dan database staging khusus. Instruksi PowerShell di bawah khusus simulasi CLI lokal. Kedua profil memakai data sintetis dan tidak mengaktifkan operasi lapangan.
+Pilih profil sesuai tujuan. Untuk hosting tim gunakan [panduan staging HTTPS](staging/PANDUAN.md) serta [alur branch](staging/BRANCH.md). Profil itu membutuhkan Nginx, PHP-FPM, akses evaluator, penyimpanan privat dan database staging khusus. Instruksi PowerShell di bawah khusus simulasi CLI lokal. Kedua profil memisahkan katalog geografis dari simulasi dan tidak mengaktifkan operasi lapangan.
 
-WANARA membantu pengunjung kawasan Bromo mengenali informasi bahaya kebakaran, menyampaikan temuan asap atau api, dan mengikuti pemeriksaan petugas. Satu peta menghubungkan tujuan pengunjung dengan tiket yang dapat diperiksa. Bahaya cuaca, riwayat, peringatan resmi, dan akses wisata punya arti berbeda. Ketiadaan data tidak berarti wilayah aman.
+WANARA membantu pengunjung kawasan Bromo mengenali informasi bahaya kebakaran, menyampaikan temuan asap atau api, dan mengikuti pemeriksaan petugas. Peta tujuan terpisah dari peta latihan dan tiket. Bahaya cuaca, riwayat, peringatan resmi, dan akses wisata punya arti berbeda. Ketiadaan data tidak berarti wilayah aman.
 
-**Gunakan data fiktif saja.** Profil CLI berjalan di komputer peninjau pada 127.0.0.1. Peta terdiri dari 30 bidang sintetis. Argosari adalah contoh istilah pencarian. Batas, posisi, laporan dan akun latihan tidak mewakili kondisi lapangan. Jangan gunakan untuk navigasi, respons darurat atau keputusan wisata. Ikuti pengumuman resmi.
+**Gunakan data fiktif saja.** Profil CLI berjalan di komputer peninjau pada 127.0.0.1. [Pantauan RC03](GEOGRAFI.md) menampilkan batas acuan BPS untuk 30 desa dan relief Copernicus. Peta latihan berisi 30 bidang sintetis. Batas, posisi, laporan dan akun latihan tidak mewakili kondisi lapangan. Jangan gunakan untuk navigasi, respons darurat atau keputusan wisata. Ikuti pengumuman resmi.
 
 ## Panduan peninjau
 
@@ -23,7 +23,7 @@ Paket ini mereproduksi alur aplikasi dengan data simulasi. Penelitian menggunaka
 
 | Peran | Alur |
 |---|---|
-| Pengunjung tanpa akun | Buka Pantauan, cari Argosari, pilih Besok dan lihat batas informasi. Lapor dengan titik manual dan gambar sintetis opsional. Buka tautan status pribadi. |
+| Pengunjung tanpa akun | Buka Pantauan, cari Argosari dan periksa identitas wilayah. Pilih Buka peta latihan untuk mencoba simulasi. Lapor dengan titik manual dan gambar sintetis opsional. Buka tautan status pribadi. |
 | Petugas disetujui | Lihat antrean bersama, buka tiket, periksa foto privat dan catat hasil verifikasi. |
 | Administrator | Tinjau ringkasan, setujui atau tolak pengajuan, periksa antrean, simpan draf terenkripsi dan simulasikan siaran. Riwayat membedakan simulasi. |
 
@@ -81,7 +81,7 @@ Buka [beranda lokal](http://127.0.0.1:8711). Bila port dipakai, jalankan Buka de
 1. Di profil admin, masuk di `/masuk`. Tujuan admin adalah `/admin/tinjauan`.
 2. Di profil browser terpisah, buka `/daftar-petugas`. Gunakan nama rekaan, surel uji berbeda, nomor fiktif berawalan 000 dan sandi unik. Periksa status menunggu setelah masuk.
 3. Di profil admin, buka `/admin/pengajuan`, pilih Setujui dan konfirmasi. Petugas membuka `/petugas` lalu masuk kembali dengan surel atau nomor uji. Batas bersama masuk dan daftar adalah lima percobaan per menit per IP.
-4. Di sesi tamu ketiga, buka `/pantauan`, cari Argosari dan pilih Besok. GPS dibatasi. Riwayat tanpa arsip menampilkan keterangan tidak tersedia. Di `/lapor`, ketuk tengah peta, konfirmasi titik, pilih temuan dan tinjau laporan latihan. Kirim ke server lokal. Simpan tautan status secara privat.
+4. Di sesi tamu ketiga, buka `/pantauan`, cari Argosari dan periksa batas acuan. Buka peta latihan untuk memilih Besok. GPS nonaktif. Riwayat tanpa arsip menampilkan keterangan tidak tersedia. Di `/lapor`, ketuk tengah peta, konfirmasi titik, pilih temuan dan tinjau laporan latihan. Kirim ke server lokal. Simpan tautan status secara privat.
 5. Di antrean petugas buka nomor tiket yang sama. Pilih Verifikasi lapangan, catat hasil latihan bukan api, tinjau dan konfirmasi. Muat ulang status di sesi tamu.
 6. Di `/admin/siaran` ubah templat, wilayah, kanal dan isi. Simpan draf lalu muat ulang. Pilih Simulasikan dan konfirmasi. Periksa `/admin/log-siaran` untuk satu simulasi tanpa penerima. Siarkan sekarang tetap terkunci.
 
@@ -98,6 +98,6 @@ Bila pemasangan gagal, periksa ekstensi, akses tulis bootstrap/cache dan storage
 ## Batas operasional dan atribusi
 
 - Tidak ada prakiraan aktif, pelatihan atau inferensi ML. CDD dan FDI adalah indikator cuaca. Gerbang Phase 4-A tetap menahan keputusan dan pengiriman. Tidak ada akses Google, Telegram, Web Push, impor data, GPS aktual atau peringatan sungguhan. API riwayat mengembalikan 503 saat arsip terverifikasi tidak tersedia. Pemeriksaan hash tetap berlaku.
-- Referensi penelitian meliputi Open-Meteo IFS, NASA FIRMS, BPBD, analisis Google Earth Engine, batas dengan atribut Lapak GIS 2024 dan POI [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) berlisensi ODbL. Tidak ada salinan data itu dalam paket. Periksa lisensi masing-masing sebelum distribusi, termasuk agregat dan turunan.
+- Referensi penelitian meliputi Open-Meteo IFS, NASA FIRMS, BPBD, analisis Google Earth Engine, batas dengan atribut Lapak GIS 2024 dan POI [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) berlisensi ODbL. Tidak ada salinan data penelitian tersebut dalam paket. Batas acuan HDX dan relief lokal memiliki [sumber dan syarat tersendiri](GEOGRAFI.md). Periksa lisensi masing-masing sebelum distribusi, termasuk agregat dan turunan.
 - Lihat [inventaris dependensi](DEPENDENSI.md). Hak atas karya tim tetap pada pemegang hak masing-masing. Nama paket Composer mengikuti proyek asal untuk konsistensi lockfile. Pemasangan memakai dependensi terkunci. Codex membantu persiapan kandidat, dokumentasi dan pengujian otomatis.
 - Hosting terbatas pada profil staging dengan HTTPS, akses evaluator dan webroot `public/` saja. Profil produksi tidak didukung. Jangan meneruskan port demonstrasi ke internet.

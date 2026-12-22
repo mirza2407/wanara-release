@@ -2,6 +2,8 @@
 
 ## Apa yang direproduksi
 
+[Katalog RC03](GEOGRAFI.md) memakai batas acuan tersendiri. Identitas dan cakupan geometri latihan, katalog dan penelitian tidak dapat dipertukarkan.
+
 Paket kompetisi mereproduksi aplikasi untuk evaluasi antarmuka, pemisahan hak akses, alur laporan hingga verifikasi, serta simulasi siaran. [Pembuat data latihan](demo/siapkan.php) menghasilkan 30 bidang sintetis dengan identitas dari [registri simulasi](config/desa.php). Argosari dipakai sebagai contoh pencarian. Posisi, batas dan hasil latihan tidak mewakili desa nyata. Tidak ada akun bawaan, data kebakaran asli atau label penelitian di dalam paket.
 
 Setiap instalasi baru memiliki kunci acak dan basis data sendiri. Pada pengujian, hasil yang diharapkan adalah 30 wilayah yang dapat dicari, satu laporan latihan, satu verifikasi, satu catatan simulasi, nol penerima dan nol peringatan. Kunci, sesi, waktu dan nomor internal tidak harus identik antarinstalasi. Ikuti [petunjuk uji](README.md#pemeriksaan-dan-pemulihan).

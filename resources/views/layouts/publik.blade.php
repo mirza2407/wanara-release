@@ -14,7 +14,13 @@
 </head>
 @php($areaAdmin = $areaAdmin ?? false)
 <body class="{{ $areaAdmin ? 'app-shell' : 'publik' }} {{ request()->routeIs('pantauan') ? 'ruang-peta' : '' }}" x-data="{ menuBuka: false }" @keydown.escape.window="menuBuka = false">
+@if($katalog ?? false)
+<div class="mode-peta" role="note">Peta April 2020 · Laporan hanya SIMULASI</div>
+@elseif(request()->routeIs('pantauan'))
+<div class="mode-peta" role="note">SIMULASI · Peta latihan <a href="{{ route('pantauan') }}">Kembali ke desa asli</a></div>
+@else
 <div role="note" style="position:sticky;top:0;z-index:20;flex:none;text-align:center;background:#713b10;color:#fff;font:bold 11px/20px sans-serif;letter-spacing:.04em">SIMULASI · Data sintetis</div>
+@endif
     <a class="skip-link" href="#konten-utama">Lewati navigasi</a>
     @if(!$areaAdmin)
         @include('komponen.nav-publik')
