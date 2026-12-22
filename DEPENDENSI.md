@@ -34,7 +34,7 @@ Inventaris ini mencatat deklarasi versi yang dikunci, termasuk dependensi pengem
 | laravel/serializable-closure | v2.1.0 | MIT | aplikasi |
 | laravel/socialite | v5.31.0 | MIT | aplikasi |
 | laravel/tinker | v3.0.2 | MIT | aplikasi |
-| league/commonmark | 2.10.15 | BSD-3-Clause | aplikasi |
+| league/commonmark | 2.11.1 | BSD-3-Clause | aplikasi |
 | league/config | v1.2.0 | BSD-3-Clause | aplikasi |
 | league/flysystem | 3.36.0 | MIT | aplikasi |
 | league/flysystem-local | 3.35.3 | MIT | aplikasi |
@@ -50,7 +50,7 @@ Inventaris ini mencatat deklarasi versi yang dikunci, termasuk dependensi pengem
 | nunomaduro/termwind | v2.4.0 | MIT | aplikasi |
 | paragonie/constant_time_encoding | v3.1.3 | MIT | aplikasi |
 | phpoption/phpoption | 1.10.0 | Apache-2.0 | aplikasi |
-| phpseclib/phpseclib | 4.0.4 | MIT | aplikasi |
+| phpseclib/phpseclib | 4.0.5 | MIT | aplikasi |
 | psr/clock | 1.0.0 | MIT | aplikasi |
 | psr/container | 2.0.2 | MIT | aplikasi |
 | psr/event-dispatcher | 1.0.0 | MIT | aplikasi |
