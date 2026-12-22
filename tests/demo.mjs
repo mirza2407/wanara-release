@@ -1,3 +1,4 @@
+import { ujiKatalog } from './jelajah.mjs';
 import { chromium, expect, request } from '@playwright/test';
 import { spawn, spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
@@ -114,6 +115,7 @@ try {
         step('publik '+path);
         await visit(g,path);
     }
+    await ujiKatalog(g, shot, step);
     await expect(g.locator('.map-loading')).toBeHidden();
     await expect(g.locator('.leaflet-overlay-pane path').first()).toBeAttached();
     const boundaries=await g.request.get('/api/v1/geospatial/boundaries');

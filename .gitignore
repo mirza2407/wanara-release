@@ -304,4 +304,14 @@ node_modules/
 /WANARA-Data/
 /audit-runs/
 /analytics/
+
+# RC03. Hanya sumber geografi yang sudah ditinjau.
+!/resources/geo/
+!/resources/geo/desa.json
+!/resources/geo/relief.png
+!/resources/js/jelajah.js
+!/resources/css/jelajah.css
+!/resources/views/pantauan/jelajah.blade.php
+!/tests/jelajah.mjs
+!/GEOGRAFI.md
 /bootstrap/cache/*.php

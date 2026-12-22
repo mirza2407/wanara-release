@@ -99,28 +99,6 @@ export default function laporAsap(config) {
             });
         },
 
-        gps() {
-            if (this.terkunci || this.mencari) return;
-            const id = ++sesi;
-            this.galatTitik = this.galatGps = '';
-            this.pasti = false;
-            this.mencari = true;
-            const gagal = e => {
-                if (sesi !== id) return;
-                this.mencari = false;
-                this.galatGps = (e?.code === 1 ? 'Izin lokasi ditolak.' : 'GPS tidak tersedia.') + ' Ketuk peta untuk memilih titik.';
-                if (this.dipilih) this.periksaTitik();
-            };
-            if (!navigator.geolocation) return gagal();
-            navigator.geolocation.getCurrentPosition(({coords}) => {
-                if (sesi !== id) return;
-                if (!Number.isFinite(coords.accuracy) || coords.accuracy < 0 || coords.accuracy > 999999) return gagal();
-                const titik = L.latLng(coords.latitude, coords.longitude);
-                map.setView(titik, 15, { animate: false });
-                this.pilih(titik, Math.ceil(coords.accuracy));
-            }, gagal, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
-        },
-
         pilih(titik, akurasi = null) {
             if (this.terkunci || this.$refs.dialog.open) return;
             this.mencari = this.pasti = false;
@@ -197,7 +175,7 @@ export default function laporAsap(config) {
             if (this.galatFoto) return fokus(this.$refs.galatFoto);
             this.galatJenis = !this.temuan;
             if (!this.pasti || this.mencari) {
-                this.galatTitik = this.dipilih ? 'Konfirmasi titik temuan terlebih dahulu.' : 'Pilih titik di peta atau gunakan GPS.';
+                this.galatTitik = this.dipilih ? 'Konfirmasi titik temuan terlebih dahulu.' : 'Pilih titik di peta latihan.';
                 return fokus(this.dipilih ? this.$refs.pasti : this.$refs.peta);
             }
             if (this.galatJenis) return fokus(this.$refs.form.querySelector('[name=jenis_temuan]'));

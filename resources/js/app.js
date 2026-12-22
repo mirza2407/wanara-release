@@ -1,4 +1,5 @@
 import './bootstrap';
+import jelajah from './jelajah';
 import Alpine from 'alpinejs';
 import Swal from 'sweetalert2';
 import L from 'leaflet';
@@ -15,6 +16,7 @@ if (document.getElementById('chartTrenCdd')) {
 window.L = L;
 window.pantauanPeta = pantauanPeta;
 window.laporAsap = laporAsap;
+Alpine.data('jelajah', jelajah);
 Alpine.data('ruangKerja', ruangKerja);
 Alpine.data('petaKerja', petaKerja);
 

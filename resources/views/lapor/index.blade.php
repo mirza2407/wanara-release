@@ -23,7 +23,7 @@
         <div class="kepala-lapor">
             <div>
                 <h1>Lapor Asap atau Api</h1>
-                <p>Tandai lokasi temuan untuk diperiksa petugas.</p>
+                <p>Gunakan data dan foto rekaan saja. Laporan ini hanya untuk latihan.</p>
             </div>
             @include('lapor.darurat')
         </div>
@@ -35,11 +35,7 @@
             @csrf
             <fieldset class="pilih-titik" :disabled="terkunci">
                 <legend><span class="urutan">1</span>Titik Lokasi Temuan</legend>
-                <p id="petunjuk-titik">Ketuk peta di lokasi asap atau api. GPS menunjukkan posisimu.</p>
-                <button class="aksi garis gps-lapor" type="button" @click="gps()" :disabled="mencari" aria-describedby="privasi-lapor">
-                    <x-ikon nama="gps"/><span x-text="mencari ? 'Mencari lokasi…' : 'Gunakan lokasi saya'"></span>
-                </button>
-                <p id="privasi-lapor" class="keterangan">WANARA memeriksa titik sebelum laporan dikirim.</p>
+                <p id="petunjuk-titik">Pilih titik rekaan di peta latihan. GPS dinonaktifkan.</p>
                 <p x-show="galatGps" x-text="galatGps" role="alert" class="salah"></p>
                 <div class="bidang-lapor">
                     <div id="petaMiniLapor" x-ref="peta" tabindex="0" role="region" aria-label="Peta lokasi temuan"
