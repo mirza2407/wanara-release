@@ -1,8 +1,9 @@
 <template x-if="tiket">
     <div class="tanda-terima">
         <span class="ikon-berhasil"><x-ikon nama="check"/></span>
-        <h1 tabindex="-1" x-ref="selesai">Laporan diterima</h1>
+        <h1 tabindex="-1" x-ref="selesai">Laporan latihan diterima</h1>
         <p x-text="statusTiket"></p>
+        <p class="keterangan">Simpan tautan tiket untuk mengikuti perkembangan latihan.</p>
         <div class="nomor-tiket">
             <small>Nomor tiket</small>
             <div class="baris">

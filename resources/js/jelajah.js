@@ -1,3 +1,4 @@
+import { area, dataAcuan } from './acuan';
 import L from 'leaflet';
 
 // No joins with the exercise database. The lookup key is HDX adm4_srcid.
@@ -41,15 +42,9 @@ export default function jelajah() {
         },
         async init() {
             try {
-                const [{default:data}, {default:relief}] = await Promise.all([
-                    import('../geo/desa.json'), import('../geo/relief.png'),
-                ]);
+                const {data, relief, daftar} = await dataAcuan();
                 if (!hidup) return;
-                const daftar = data.features.map(f=>f.properties);
-                if (daftar.length !== 30 || new Set(daftar.map(d=>d.id)).size !== 30 ||
-                    daftar.some(d => !/^ID35\d{8}$/.test(d.id))) throw Error('Katalog tidak valid');
                 this.desa = daftar.map(d=>({...d, indeks:[d.nama,d.alias,d.kecamatan,d.kabupaten,d.id].filter(Boolean).map(normal)})).sort(urut);
-                const area = [[-8.5,112.30],[-7.5,113.60]];
                 map = L.map(this.$refs.peta, {
                     zoomControl:false, attributionControl:false, zoomSnap:.1, zoomDelta:.5,
                     minZoom:9, maxZoom:15, maxBounds:area, maxBoundsViscosity:1,
@@ -71,6 +66,8 @@ export default function jelajah() {
                 observer = new ResizeObserver(()=>{map.invalidateSize({pan:false}); this.fokus();});
                 observer.observe(this.$refs.peta);
                 this.fokus();
+                const awal = this.desa.find(d=>'#'+d.id===window.location.hash);
+                if (awal) this.pilih(awal);
             } catch {
                 this.gagal = true;
             }
@@ -104,6 +101,32 @@ export default function jelajah() {
                 if (cari) this.$refs.cari.focus();
                 else this.$refs.cari.blur();
             });
+        },
+        infoLokasi: '', melacak: false,
+        posisiSaya() {
+            if (!this.siap || this.melacak || !this.$root.querySelector('.lokasi-acuan')) return;
+            if (!window.isSecureContext || !navigator.geolocation) {
+                this.infoLokasi = 'Lokasi tidak tersedia. Cari desa secara manual.';
+                return;
+            }
+            if (!window.confirm('Pusatkan peta sekali pada lokasi perangkat? Posisi hanya dipakai di layar ini dan tidak menjadi titik laporan.')) return;
+            this.melacak = true;
+            this.infoLokasi = 'Mencari lokasi…';
+            navigator.geolocation.getCurrentPosition(({coords})=>{
+                this.melacak = false;
+                if (!hidup) return;
+                const posisi = [coords.latitude,coords.longitude];
+                if (!L.latLngBounds(area).contains(posisi)) {
+                    this.infoLokasi = 'Lokasi di luar peta. Cari desa secara manual.';
+                    return;
+                }
+                this.kembali();
+                this.$nextTick(()=>map.setView(posisi,12,{animate:false}));
+                this.infoLokasi = 'Peta dipusatkan pada perkiraan posisi perangkat.';
+            },()=>{
+                this.melacak = false;
+                this.infoLokasi = 'Lokasi tidak tersedia. Cari desa secara manual.';
+            },{enableHighAccuracy:false,timeout:8000,maximumAge:0});
         },
         zoom(delta) { map?.zoomIn(delta); },
         destroy() { hidup=false; observer?.disconnect(); map?.remove(); },

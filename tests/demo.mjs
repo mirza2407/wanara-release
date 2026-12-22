@@ -7,6 +7,7 @@ import { createServer } from 'node:net';
 import { once } from 'node:events';
 import { resolve } from 'node:path';
 
+const penanganan = process.env.WANARA_UJI_PENANGANAN === '1';
 const room = 'uji-' + randomBytes(8).toString('hex');
 const host = '127.0.0.1';
 const probe = createServer().listen(0,host);
@@ -57,7 +58,7 @@ async function visit(page,path) {
     const response=await page.goto(path);
     console.log('HTTP '+response.status());
     expect(response.status()).toBe(200);
-    expect(new URL(page.url()).pathname).toBe(path);
+    expect(new URL(page.url()).pathname).toBe(new URL(path, origin).pathname);
     await expect(page.getByRole('note').filter({hasText:'SIMULASI'}).first()).toBeVisible();
 }
 async function login(p,login,pass) {
@@ -153,10 +154,32 @@ try {
     for(const path of ['/api/v1/telegram/webhook','/api/v1/notifications/subscribe','/demo/simulasi','/admin/dataset']) {
         expect((await g.request.post(path)).status()).toBe(403);
     }
+    if (tls) {
+        for (const path of ['/auth/google','/auth/google/callback']) expect((await g.request.get(path,{maxRedirects:0})).status()).toBe(403);
+    }
     step('titik temuan dan gambar sintetis');
-    await visit(g,'/lapor');
-    await g.locator('#petaMiniLapor.leaflet-container').click();
+    await visit(g,'/lapor#ID3508160012');
+    await expect(g.locator('.arah-desa')).toHaveValue('ID3508160012');
+    await expect(g.locator('.titik-pilihan')).toContainText('Belum ada titik');
+    await g.locator('.arah-desa').selectOption('');
+    step('radius, desa titipan, GPS dan label dari klien ditolak');
+    for(const item of [{zona_id:1},{status_lokasi:'latihan:ID3508160012'},{akurasi_gps:10},{latitude:1}]) {
+        await post(g,'/lapor',{latitude:-7.99,longitude:113,jenis_temuan:'asap_tipis',...item},422);
+    }
+    await expect(g.locator('.arah-desa option')).toHaveCount(31);
+    await expect(g.locator('#petaMiniLapor .leaflet-overlay-pane path')).toHaveCount(30);
+    await expect(g.locator('#petaMiniLapor img.leaflet-image-layer')).toHaveJSProperty('complete',true);
+    const argosari = await g.locator('.arah-desa option').filter({hasText:'Argosari'}).getAttribute('value');
+    await g.locator('.arah-desa').selectOption(argosari);
+    await expect(g.locator('#petaMiniLapor')).toBeFocused();
+    await shot(g,'lapor-360');
+    if (penanganan) await g.locator('#petaMiniLapor').click();
+    else await g.locator('#petaMiniLapor').press('Enter');
     await expect(g.locator('.titik-pilihan')).toContainText('Argosari');
+    await g.setViewportSize({width:1440,height:900});
+    await g.evaluate(()=>window.scrollTo(0,0));
+    await shot(g,'lapor-1440');
+    await g.setViewportSize({width:390,height:844});
     await btn(g,'Konfirmasi titik temuan').click();
     await g.locator('[value=asap_tipis]').check();
     await g.locator('#catatan').fill('Latihan verifikasi lokal');
@@ -171,6 +194,8 @@ try {
     await g.getByRole('link',{name:'Pantau status laporan'}).click();
     await expect(g.locator('.status-lapor')).toContainText('Menunggu pemeriksaan petugas.');
     await expect(g.locator('.status-lapor')).not.toContainText('Latihan verifikasi lokal');
+    await expect(g.locator('.status-lapor')).not.toContainText(/-7\.99|113\.00|laporan-privat/);
+    await expect(g.locator('.status-lapor')).toContainText('Argosari');
     const photo='/petugas/foto/1/1';
     expect((await g.request.get(photo,{maxRedirects:0})).status()).not.toBe(200);
     step('pendaftaran dan pending');
@@ -187,11 +212,21 @@ try {
     await visit(a,'/masuk');
     await login(a,adminEmail,adminPass);
     await expect(a).toHaveURL(origin+'/admin/tinjauan');
-    await expect(a.locator('.kaki-peta')).toContainText('Batas sintetis');
+    await expect(a.locator('.kaki-peta')).toContainText('BPS / HDX');
+    await expect(a.locator('.baris-tugas')).toContainText('Argosari');
+    await expect(a.locator('.kanvas .leaflet-overlay-pane path')).toHaveCount(30);
     await shot(a,'03-tinjauan');
     for(const path of ['/admin/laporan','/admin/siaga','/admin/poi-wisata','/admin/dataset','/petugas','/admin/pengajuan']){
         step('admin '+path);
         await visit(a,path);
+        if(path==='/admin/dataset'){
+            await expect(a.locator('.baris-acuan')).toHaveCount(30);
+            await a.locator('.cari-acuan input').fill('Ngadas');
+            await expect(a.locator('.baris-acuan:visible')).toHaveCount(2);
+            await shot(a,'wilayah');
+            await a.locator('.baris-acuan:visible').first().click();
+            await expect(a.locator('.profil-desa h2')).toHaveText('Ngadas');
+        }
     }
     step('persetujuan dan sesi lama');
     await btn(a.locator('form.permohonan').filter({hasText:officerEmail}),'Setujui').click();
@@ -213,15 +248,36 @@ try {
     await expect(p.locator('.baris-tugas')).toContainText(ticket);
     await shot(p,'04-antrean');
     step('verifikasi tiket yang sama');
+    await visit(p,'/petugas?q=Argosari');
+    await expect(p.locator('.baris-tugas')).toHaveCount(1);
     await p.locator('.baris-tugas').click();
+    await expect(p.locator('.kaki-peta')).toContainText('BPS / HDX');
+    await expect(p.locator('.judul-tugas')).toContainText('Argosari');
+    await shot(p,'petugas-detail');
+    await btn(p,'Menuju lokasi').click();
+    await btn(p,'Konfirmasi').click();
+    await expect(p.locator('.rincian-kerja .status-kerja')).toHaveText('Menuju lokasi');
+    await g.reload();
+    await expect(g.locator('.status-lapor')).toContainText('Menuju lokasi');
     const detail=p.locator('details.buka-kerja').filter({hasText:'Verifikasi lapangan'}).first();
     if(!await p.locator('[name=hasil_verifikasi]').isVisible()) await detail.locator('summary').first().click();
-    await p.locator('[name=hasil_verifikasi]').selectOption('bukan_api');
+    await p.locator('[name=hasil_verifikasi]').selectOption(penanganan ? 'api_nyata' : 'bukan_api');
     await btn(p,'Tinjau hasil').click();
     await btn(p,'Konfirmasi').click();
+    if (penanganan) {
+        step('skenario latihan, penanganan dan penyelesaian');
+        await expect(p.locator('.rincian-kerja .status-kerja')).toHaveText('Terverifikasi');
+        await btn(p,'Tandai ditangani').click();
+        await btn(p,'Konfirmasi').click();
+        await expect(p.locator('.rincian-kerja .status-kerja')).toHaveText('Ditangani');
+        await g.reload();
+        await expect(g.locator('.status-lapor')).toContainText('Sedang ditangani');
+        await btn(p,'Tandai selesai').click();
+        await btn(p,'Konfirmasi').click();
+    }
     await expect(p.locator('.rincian-kerja .status-kerja')).toHaveText('Selesai');
     await g.reload();
-    await expect(g.locator('.status-lapor')).toContainText('Laporan ditutup');
+    await expect(g.locator('.status-lapor')).toContainText(penanganan ? 'Selesai' : 'Laporan ditutup');
     await shot(g,'05-status');
     step('keluar dan cabut akses foto');
     await btn(p,'Buka navigasi').click();
@@ -259,6 +315,10 @@ try {
     await log.locator('summary').click();
     await expect(log).toContainText('Tidak ada pengiriman nyata.');
     await expect(log).toContainText(msg);
+    if (penanganan) {
+        await expect(a.locator('body')).toContainText('Skenario api diperiksa');
+        await expect(a.locator('body')).not.toContainText(/-7\.99|113\.00|Latihan verifikasi lokal/);
+    }
     await shot(a,'07-riwayat');
     step('audit akhir SQLite dan browser');
     if(tls){
@@ -270,7 +330,7 @@ try {
     expect(reports).toBe(1);
     expect(errors).toBe(0);
     expect(external).toBe(0);
-    console.log('LULUS | 3 sesi | 1 laporan | 1 verifikasi | 1 simulasi | 0 siaga | 0 penerima | 0 permintaan browser eksternal');
+    console.log('LULUS | 3 sesi | 1 laporan | 1 verifikasi | 1 simulasi editor | 0 siaga | 0 penerima | 0 permintaan browser eksternal');
 } catch(e) {
     console.error('GAGAL | '+stage+' | '+e.name+' | '+(e.stack?.match(/demo\.mjs:\d+:\d+/)?.[0]??''));
     process.exitCode=1;

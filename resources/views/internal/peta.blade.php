@@ -1,4 +1,4 @@
-<div x-data="petaKerja({{ Js::from($titik ?? null) }})">
+<div x-data="petaKerja({{ Js::from($titik ?? null) }}, {{ Js::from($acuan ?? true) }})">
 <div class="peta-kerja">
     <div class="kanvas" x-ref="kanvas" aria-label="{{ isset($titik) ? 'Peta titik laporan' : 'Peta wilayah pemantauan' }}" role="region"></div>
     <div class="pesan-peta" x-show="memuat || gagal" role="status">
@@ -9,7 +9,7 @@
         <span x-show="!jalanAktif" x-text="info"></span>
     </div>
 </div>
-@if(isset($titik))
+@if(isset($titik) && !($acuan ?? true))
     <details class="lapisan-kerja">
         <summary>Lapisan peta</summary>
         <div class="deret">

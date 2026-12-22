@@ -26,7 +26,7 @@ export async function ujiKatalog(page, shot, step) {
         await page.waitForTimeout(250);
         expect(await page.evaluate(()=>document.body.scrollWidth<=innerWidth)).toBe(true);
         await expect(peta).toBeVisible();
-        await shot(page,'rc03-kawasan-'+width);
+        await shot(page,'rc04-kawasan-'+width);
         await jalan.click();
         await jalan.fill('Argosari');
         await expect(hasil).toHaveCount(1);
@@ -40,14 +40,15 @@ export async function ujiKatalog(page, shot, step) {
         await expect(detail.locator('details')).toContainText('BPS, April 2020');
         await expect(detail.locator('a.aksi')).toHaveText('Buat laporan latihan');
         await expect(detail.locator('.sekarang')).not.toContainText(/aman|rendah|sedang|tinggi/i);
-        expect(new URL(await detail.locator('a.aksi').getAttribute('href')).pathname).toBe('/lapor');
-        expect(new URL(await detail.locator('a.aksi').getAttribute('href')).search).toBe('');
+        expect(new URL(await detail.locator('a.aksi').getAttribute('href'),page.url()).pathname).toBe('/lapor');
+        expect(new URL(await detail.locator('a.aksi').getAttribute('href'),page.url()).search).toBe('');
+        await expect(detail.locator('a.aksi')).toHaveAttribute('href','/lapor#ID3508160012');
         await page.waitForTimeout(240);
-        await shot(page,'rc03-desa-'+width);
+        await shot(page,'rc04-desa-'+width);
         if (width<900) {
             await detail.getByRole('button',{name:'Perluas'}).click();
             await expect(detail.getByRole('button',{name:'Ringkas'})).toBeVisible();
-            await shot(page,'rc03-luas-'+width);
+            await shot(page,'rc04-luas-'+width);
         }
         await detail.locator('.ganti-desa').click();
         await jalan.press('Escape');

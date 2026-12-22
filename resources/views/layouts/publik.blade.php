@@ -19,7 +19,7 @@
 @elseif(request()->routeIs('pantauan'))
 <div class="mode-peta" role="note">SIMULASI · Peta latihan <a href="{{ route('pantauan') }}">Kembali ke desa asli</a></div>
 @else
-<div role="note" style="position:sticky;top:0;z-index:20;flex:none;text-align:center;background:#713b10;color:#fff;font:bold 11px/20px sans-serif;letter-spacing:.04em">SIMULASI · Data sintetis</div>
+<div role="note" style="position:sticky;top:0;z-index:20;flex:none;text-align:center;background:#713b10;color:#fff;font:bold 11px/20px sans-serif;letter-spacing:.04em">SIMULASI · Laporan dan tindakan latihan</div>
 @endif
     <a class="skip-link" href="#konten-utama">Lewati navigasi</a>
     @if(!$areaAdmin)

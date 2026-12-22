@@ -19,7 +19,7 @@ class LayananLaporan
      * Konstruktor layanan penanganan laporan dengan promosi properti.
      */
     public function __construct(
-        public LayananKompresiFoto $kompresiFoto, private IdentifikasiLokasi $lokasi
+        public LayananKompresiFoto $kompresiFoto, private KatalogAcuan $lokasi
     ) {}
 
     /**
@@ -36,7 +36,7 @@ class LayananLaporan
         $this->periksaBatasLaju($pelaporId, $ip);
 
         // zona_id dari formulir tidak pernah menjadi dasar penempatan.
-        $hasil = $this->lokasi->cari($data['latitude'], $data['longitude'], $data['akurasi_gps'] ?? null);
+        $hasil = $this->lokasi->cari($data['latitude'], $data['longitude']);
 
         // 3. Generate nomor tiket unik (#LP-XXXX)
         $nomorTiket = $this->generateNomorTiket();
@@ -48,41 +48,33 @@ class LayananLaporan
             $laporan = LaporanAsap::create([
                 'nomor_tiket' => $nomorTiket,
                 'kode_pantau' => Str::lower(Str::random(12)),
-                'zona_id' => $hasil['desa']['id'] ?? null,
+                'zona_id' => null,
                 'status_lokasi' => $hasil['status'],
-                'lokasi_tidak_pasti' => $hasil['akurasi']['tidak_pasti'],
+                'lokasi_tidak_pasti' => ! $hasil['pasti'],
                 'pelapor_id' => $pelaporId,
                 'ip_pelapor' => $ip,
                 'latitude' => $data['latitude'],
                 'longitude' => $data['longitude'],
-                'akurasi_gps' => $data['akurasi_gps'] ?? null,
+                'akurasi_gps' => null,
                 'jenis_temuan' => $data['jenis_temuan'],
                 'foto_1' => $pathFoto1,
                 'foto_2' => $pathFoto2,
                 'catatan' => $data['catatan'] ?? null,
                 'status_tiket' => 'baru',
                 'hasil_verifikasi' => null,
-                'sumber' => 'aktual',
+                'sumber' => 'demo',
             ]);
-
-            foreach ($hasil['zona_wisata'] as $w) {
-                $laporan->wisata()->attach($w['id'], ['tidak_pasti' => $w['tidak_pasti']]);
-            }
 
             return $laporan;
         });
-        // 6. Kabari petugas lewat Telegram. Kegagalan Telegram tidak boleh
-        //    menggagalkan laporan warga, jadi dibungkus try/catch.
-        $petugasDiberiTahu = false;
-        try {
-            $hasil = app(LayananBotTelegram::class)->kirimPeringatanLaporanBaru($laporan->load('zona'));
-            $petugasDiberiTahu = ($hasil['success'] ?? false) && ! ($hasil['simulasi'] ?? false);
-        } catch (\Throwable $e) {
-            Log::warning('Peringatan Telegram laporan baru gagal: '.$e->getMessage());
-        }
 
-        // Penanda sesaat (tidak disimpan) agar layar sukses jujur soal pengiriman.
-        $laporan->setAttribute('petugas_diberi_tahu', $petugasDiberiTahu);
+        // Signal opens only for a pre-armed private exercise. No ticket fields leave this service.
+        try {
+            app(SinyalLatihan::class)->laporanMasuk();
+        } catch (\Throwable) {
+            Log::warning('Sinyal latihan tidak tersedia.');
+        }
+        $laporan->setAttribute('petugas_diberi_tahu', false);
 
         return $laporan;
     }
@@ -129,11 +121,7 @@ class LayananLaporan
                 'diverifikasi_pada' => Carbon::now(),
             ]);
 
-            // Jika terverifikasi api_nyata, naikkan skor kepercayaan pelapor (§7.7)
-            if ($hasil === 'api_nyata' && $laporan->pelapor) {
-                $laporan->pelapor->increment('skor_kepercayaan', 10);
-            }
-
+            // Hasil latihan tidak mengubah reputasi atau siaga.
             return $laporan->fresh(['zona', 'pelapor', 'verifikator', 'tiketInduk']);
         });
     }

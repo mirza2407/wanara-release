@@ -1,9 +1,10 @@
 import L from 'leaflet';
+import { dataAcuan, pasangAcuan } from './acuan';
 import { layerWisata } from './wilayah';
 
 // The same local administrative layer serves the officer's point and the admin overview.
 // No tile request to a third party is needed to display a private location.
-export default function petaKerja(titik = null) {
+export default function petaKerja(titik = null, acuan = true) {
     let peta, batas, nama, pengamat, permintaan, wisata, jalan;
     return {
         memuat: true, gagal: false, info: '',
@@ -39,7 +40,7 @@ export default function petaKerja(titik = null) {
                 peta = L.map(this.$refs.kanvas, {
                     attributionControl: false, scrollWheelZoom: false, zoomControl: false,
                     zoomSnap: 0.25, zoomAnimation: false, fadeAnimation: false,
-                }).setView(titik || [-7.965,112.968], titik ? 13 : 10);
+                }).setView(titik || [-7.965,112.968], titik ? (acuan ? 11.5 : 13) : 10);
                 L.control.zoom({ position: 'topright', zoomInTitle: 'Perbesar', zoomOutTitle: 'Perkecil' }).addTo(peta);
                 if (titik) {
                     L.marker(titik, { title: 'Titik laporan', keyboard: false,
@@ -60,6 +61,13 @@ export default function petaKerja(titik = null) {
             permintaan = new AbortController();
             const waktu = setTimeout(() => permintaan.abort(), 15000);
             try {
+                if (acuan) {
+                    const sumber = await dataAcuan();
+                    if (permintaan.signal.aborted) return;
+                    pasangAcuan(peta, sumber, ()=>{ this.info='Relief tidak tersedia'; }, titik);
+                    this.info = 'BPS / HDX · April 2020 · Copernicus';
+                    return;
+                }
                 const hasil = await fetch('/api/v1/zones', {
                     cache:'no-store', headers:{ Accept:'application/json' }, signal:permintaan.signal,
                 });

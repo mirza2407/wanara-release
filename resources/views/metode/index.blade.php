@@ -11,7 +11,7 @@
     <details><summary>Lisensi relief dan penggunaan ulang</summary>
         <p>Organisasi yang bertanggung jawab atas program Copernicus berdasarkan hukum atau pelimpahan wewenang tidak menanggung tanggung jawab apa pun atas penggunaan Copernicus WorldDEM™-90. Tidak ada pengesahan resmi terhadap WANARA. Pengguna yang membagikan ulang relief wajib meneruskan ketentuan lisensi, atribusi dan penafian ini. <a rel="noreferrer" class="tautan" href="https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf#page=19">Lisensi GLO-90</a></p>
     </details>
-    <p>Wilayah latihan, tiket dan keputusan simulasi terpisah dari peta acuan. Cuaca, kejadian asli dan titik wisata tidak disertakan.</p>
+    <p>Laporan latihan memakai peta acuan. Titik rekaan tidak menjadi kejadian nyata atau peringatan resmi. Cuaca, kejadian asli dan titik wisata tidak disertakan.</p>
     <p>Hari kering berturut-turut (CDD) dan indeks bahaya cuaca (FDI) tidak menentukan izin berkunjung. Tanpa data terkini, bahaya belum bisa dinilai.</p>
     <a class="tautan" href="/notifikasi">Peringatan resmi</a> · <a class="tautan" href="/evakuasi">Evakuasi</a>
     <p><a class="tautan" href="/pantauan">Buka Pantauan</a></p>

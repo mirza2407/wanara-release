@@ -6,7 +6,7 @@
     <div class="intro">
         <p class="lokasi"><x-ikon nama="pin"/>Bromo Tengger Semeru</p>
         <h1>Kenali risikonya.<br><em>Jaga hutannya.</em></h1>
-        <p>Cari desa tujuan di peta Bromo. Coba alur pelaporan di peta latihan terpisah.</p>
+        <p>Cari desa tujuan di peta Bromo. Coba buat laporan latihan dan pantau statusnya.</p>
         <div class="ajakan">
             <a class="aksi" href="{{ route('pantauan') }}"><x-ikon nama="map"/>Buka Pantauan</a>
             <a class="aksi garis" href="{{ route('lapor.index') }}"><x-ikon nama="report"/>Laporkan Kejadian</a>

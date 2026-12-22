@@ -9,6 +9,12 @@
             <button class="alat" aria-label="Perbesar" @click="zoom(1)">+</button>
             <button class="alat" aria-label="Perkecil" @click="zoom(-1)">−</button>
         </div>
+        @if(config('services.lokasi.disetujui') === true)
+            <div class="lokasi-acuan">
+                <button class="alat" @click="posisiSaya()" :disabled="melacak" aria-label="Pusatkan peta pada lokasi saya"><x-ikon nama="pin"/></button>
+                <span role="status" x-text="infoLokasi"></span>
+            </div>
+        @endif
         <div class="kunci-peta"><i></i>Desa studi <span x-show="pilihan" x-cloak><i></i>Pilihan</span></div>
         <a href="{{ route('metode') }}#dataset" class="kredit-peta">BPS / HDX · Copernicus <x-ikon nama="info"/></a>
     </div>
@@ -68,7 +74,7 @@
                     </details>
                     <h3>Jika melihat asap atau api</h3>
                     <p>Jauhi lokasi dan hubungi petugas setempat. <strong>Laporan latihan tidak memanggil bantuan.</strong></p>
-                    <a class="aksi" href="{{ route('lapor.index') }}"><x-ikon nama="report"/>Buat laporan latihan</a>
+                    <a class="aksi" href="{{ route('lapor.index') }}" :href="'/lapor#'+pilihan.id"><x-ikon nama="report"/>Buat laporan latihan</a>
                 </div>
             </template>
         </div>

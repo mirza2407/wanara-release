@@ -11,14 +11,9 @@ Pilih VPS Linux terkelola dengan akses SSH, HTTPS, Nginx, pool PHP-FPM tersendir
 - Mesin build memakai Node yang memenuhi lockfile Vite. Acuan Windows memakai Node 26.15.0, npm 11.21.3. Webroot hanya `public/`. Jangan jalankan Vite dev server, PHP built-in, scheduler, seeder global atau storage:link pada host evaluasi.
 - [Panduan deployment Laravel](https://laravel.com/php/docs/13.x/deployment) dan [atomic locks](https://laravel.com/php/docs/13.x/cache#atomic-locks) menjadi rujukan umum. Kontrol khusus WANARA di bawah ini tetap diperlukan.
 
-## Peningkatan dari RC02 ke RC03
+## Pembaruan RC03 ke RC04
 
-Gunakan langkah ini hanya sesudah persetujuan dan publikasi commit RC03. Ambil SHA yang disetujui serta SHA256SUMS privat melalui saluran tepercaya. Jangan menjalankan inisialisasi database bagian 2, seeder atau rotasi kunci pada state yang sudah ada. Peta acuan berasal dari berkas statis. Periode kajian ditampilkan tanpa angka historis.
-
-1. Buat direktori kosong rc03. Gunakan SHA kandidat yang disetujui, bukan posisi terbaru branch yang belum diperiksa. Ekspor hanya commit RC03 dengan git archive. Cocokkan SHA-256 manifest dengan laporan privat. Dari akar ekspor yang belum dipasangi dependensi, periksa seluruh hash melalui sha256sum --strict -c /jalur/privat/SHA256SUMS. Pastikan tidak ada berkas tambahan. Jalankan instalasi dan build di bagian 1 dengan jalur rc03. Periksa hasil audit dependensi. Jangan memakai cache build lama.
-2. Pertahankan konfigurasi origin, TLS, pagar evaluator, FPM, batas jaringan, webroot current/public dan direktori state RC02. Tidak ada migrasi baru. Jangan memuat katalog atau riwayat ke SQLite. Periksa status migrasi. Hentikan bila ada migrasi tertunda.
-3. Ikuti prosedur snapshot dan symlink bagian 5. Jalankan pemeriksaan staging. Harapkan 401 tanpa evaluator, 200 untuk /up setelah autentikasi. Uji /pantauan, pencarian kedua Ngadas, kedua alias, pesan riwayat belum tersedia, peta latihan serta formulir tanpa koordinat bawaan. Jangan mengirim laporan pada state bersama. Pastikan draf tetap dapat dibuka dan siaran nyata tertahan.
-4. Jika gagal, tahan akses, hentikan penulisan, kembalikan symlink ke direktori RC02 yang sudah diverifikasi, bersihkan cache tampilan dan muat ulang FPM. Ulangi pemeriksaan bagian 5. Pertahankan state yang sama. Jangan mengembalikan snapshot di atas transaksi baru.
+Ikuti [panduan RC04](../KOMPETISI.md) serta bagian instalasi dependensi dan rollback di bawah. Lewati seluruh inisialisasi, pembuatan akun pertama dan penyiapan data bila memakai state RC03 yang sudah ada. Relay privat tidak dipasang bersama profil web. Tetap gunakan penguncian akses evaluator, jaringan dan penyimpanan RC03.
 
 ## 1. Persiapan rilis
 

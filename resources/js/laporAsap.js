@@ -1,5 +1,6 @@
 import L from 'leaflet';
-import { identifikasi, lapisanMini, teksWisata } from './wilayah';
+import { dataAcuan, pasangAcuan, area } from './acuan';
+import { identifikasi } from './wilayah';
 
 const status = {
     baru: 'Menunggu pemeriksaan petugas.',
@@ -11,7 +12,7 @@ const status = {
 };
 
 export default function laporAsap(config) {
-    let map, pin, jam, sesi = 0;
+    let cakupan, map, pin, jam, sesi = 0;
     let kunci, transfer;
     const waktuMulai = Date.now();
     const batas = waktuMulai + config.kuota.detik_tunggu * 1000;
@@ -56,40 +57,43 @@ export default function laporAsap(config) {
             this.$nextTick(() => this.peta());
         },
 
-        peta() {
+        daftar: [], pusat: '', siap: false,
+        arahkan() {
+            if (this.terkunci) return;
+            const d = this.daftar.find(item=>item.id===this.pusat);
+            sesi++;
+            pin?.remove();
+            pin = null;
+            this.lat = this.lng = null;
+            this.pasti = this.mencari = false;
+            this.galatTitik = this.catatanTitik = '';
+            this.namaTitik = 'Belum ada titik dipilih';
+            if (d) map.setView([d.label[1], d.label[0]],11.5,{animate:false});
+            else map.fitBounds(cakupan,{padding:[14,14],animate:false});
+            this.$refs.peta.focus({preventScroll:true});
+        },
+        async peta() {
             map = L.map(this.$refs.peta, {
-                center: [Number(config.lat), Number(config.lng)], zoom: config.pusatDesa ? 13 : 11,
+                center: [-7.965,112.968], zoom: 10, zoomSnap: .25, maxBounds:area, maxBoundsViscosity:1,
                 zoomControl: false, scrollWheelZoom: false, zoomAnimation: false,
             });
             L.control.zoom({ position: 'topright', zoomInTitle: 'Perbesar', zoomOutTitle: 'Perkecil' }).addTo(map);
             map.attributionControl.setPrefix(false);
-            lapisanMini(map, config.zonas);
-            const lapisan = this.$refs.peta.querySelector('.leaflet-control-layers-toggle');
-            lapisan.title = 'Lapisan peta';
-            lapisan.setAttribute('aria-label', lapisan.title);
-            lapisan.textContent = 'Lapisan';
-            const nama = L.layerGroup().addTo(map);
-            const label = () => {
-                nama.clearLayers();
-                const tempat = [];
-                const { x: w, y: h } = map.getSize();
-                for (const d of config.zonas) {
-                    if (d.titik_tengah_lat == null || d.titik_tengah_lng == null) continue;
-                    const titik = L.latLng(+d.titik_tengah_lat, +d.titik_tengah_lng);
-                    const { x, y } = map.latLngToContainerPoint(titik);
-                    if (x < 50 || y < 24 || x > w - 50 || y > h - 32) continue;
-                    if ((x < 130 && y < 70) || (x > w - 98 && y < 111) || (x < 210 && y > h - 73)) continue;
-                    if (tempat.some(p => Math.abs(x-p.x) < 100 && Math.abs(y-p.y) < 35)) continue;
-                    tempat.push({ x, y });
-                    const teks = document.createElement('span');
-                    teks.textContent = d.nama;
-                    L.marker(titik, { interactive: false, keyboard: false, zIndexOffset: -1000,
-                        icon: L.divIcon({ className: 'nama-temuan', html: teks, iconSize: [100, 24] }),
-                    }).addTo(nama);
+            try {
+                const sumber = await dataAcuan();
+                this.daftar = [...sumber.daftar].sort((a,b)=>a.nama.localeCompare(b.nama,'id'));
+                pasangAcuan(map, sumber, ()=>{this.ubinGagal=true;});
+                cakupan = L.geoJSON(sumber.data).getBounds();
+                this.siap = true;
+                const awal = this.daftar.find(d=>'#'+d.id===window.location.hash);
+                if (awal) {
+                    this.pusat = awal.id;
+                    this.$nextTick(()=>this.arahkan());
                 }
-            };
-            label();
-            map.on('moveend resize', label);
+            } catch {
+                this.ubinGagal = true;
+                return;
+            }
             map.on('click', e => this.pilih(e.latlng));
             this.$refs.peta.addEventListener('keydown', e => {
                 if (e.key === 'Enter' && e.target === map.getContainer()) {
@@ -101,7 +105,13 @@ export default function laporAsap(config) {
 
         pilih(titik, akurasi = null) {
             if (this.terkunci || this.$refs.dialog.open) return;
-            this.mencari = this.pasti = false;
+            if (!L.latLngBounds(area).contains(titik)) {
+                this.galatTitik = 'Pilih titik di dalam peta acuan.';
+                if (pin) pin.setLatLng([this.lat,this.lng]);
+                return;
+            }
+            this.mencari = true;
+            this.pasti = false;
             this.galatGps = this.galatTitik = '';
             this.lat = +titik.lat.toFixed(7);
             this.lng = +titik.wrap().lng.toFixed(7);
@@ -122,16 +132,16 @@ export default function laporAsap(config) {
             this.namaTitik = 'Memeriksa titik…';
             this.catatanTitik = this.wisata = this.riwayat = '';
             try {
-                const hasil = await identifikasi(this.lat, this.lng, this.akurasi);
+                const hasil = await identifikasi(this.lat, this.lng, null, 'acuan');
                 if (id !== sesi) return;
-                this.namaTitik = hasil.desa?.nama || 'Desa belum diketahui';
-                this.catatanTitik = !hasil.desa || hasil.akurasi?.tidak_pasti ? hasil.pesan : '';
-                this.wisata = teksWisata(hasil);
-                if (hasil.kerawanan_historis?.kelas) this.riwayat = 'Kerawanan historis · ' + hasil.kerawanan_historis.kelas;
+                this.namaTitik = hasil.label;
+                this.catatanTitik = hasil.pasti ? '' : 'Periksa kembali titik latihan sebelum melanjutkan.';
             } catch {
                 if (id !== sesi) return;
                 this.namaTitik = 'Desa belum diketahui';
-                this.catatanTitik = 'Nama desa gagal diperiksa. Titik masih bisa dilaporkan.';
+                this.catatanTitik = 'Nama desa akan diperiksa lagi saat dikirim.';
+            } finally {
+                if (id === sesi) this.mencari = false;
             }
         },
 

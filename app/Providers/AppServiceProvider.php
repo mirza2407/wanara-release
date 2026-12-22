@@ -22,6 +22,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        $this->app->scoped(\App\Services\KatalogAcuan::class);
         foreach ([LayananCuacaOpenMeteo::class, LayananMesinRisiko::class] as $legacy) {
             $this->app->beforeResolving($legacy, static fn () => abort_unless(GerbangCuaca::regresi(), 409, 'Mesin lama dinonaktifkan.'));
         }

@@ -22,15 +22,15 @@
         $hasil === 'ganda' => ['Laporan digabung', 'Petugas mengaitkan temuan ini dengan laporan lain.'],
         $status === 'selesai' => ['Selesai', 'Petugas telah menutup laporan.'],
         $status === 'ditangani' => ['Sedang ditangani', 'Petugas sedang menangani temuan ini.'],
-        $status === 'terverifikasi' => ['Terverifikasi', $hasil === 'api_nyata' ? 'Petugas mengonfirmasi adanya api.' : 'Petugas sudah memeriksa laporan.'],
-        $status === 'menuju_lokasi' => ['Menuju lokasi', 'Petugas sedang menuju lokasi untuk memeriksa laporan.'],
+        $status === 'terverifikasi' => ['Terverifikasi', $hasil === 'api_nyata' ? 'Petugas memeriksa skenario api dalam latihan.' : 'Petugas sudah memeriksa laporan.'],
+        $status === 'menuju_lokasi' => ['Menuju lokasi', 'Petugas merespons dalam latihan.'],
         $status === 'ditugaskan' => ['Petugas ditugaskan', 'Temuan masih menunggu pemeriksaan.'],
         $status === 'baru' => ['Laporan diterima', 'Menunggu pemeriksaan petugas.'],
         default => ['Status belum tersedia', 'Coba periksa kembali nanti.'],
     };
 @endphp
 <section class="lapor status-lapor">
-    <h1>Status laporan {{ $laporan->nomor_tiket }}</h1>
+    <h1>Status latihan {{ $laporan->nomor_tiket }}</h1>
     <p>Diperbarui {{ $laporan->updated_at?->timezone('Asia/Jakarta')->locale('id')->translatedFormat('j F Y, H.i') }} WIB</p>
     <div role="status" class="nomor-tiket">
         <strong>{{ $judul }}</strong>

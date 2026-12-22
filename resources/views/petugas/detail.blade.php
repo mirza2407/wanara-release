@@ -12,16 +12,16 @@
     <p class="baris-resmi"><x-ikon nama="alert"/>Siaga 1 resmi aktif · {{ $t->zona->nama }}</p>
 @endif
 @if(!$t->hasil_verifikasi)
-    <p class="catatan-kecil">Temuan warga belum diverifikasi.</p>
+    <p class="catatan-kecil">Temuan latihan belum diperiksa.</p>
 @else
-    <p class="tebal">Hasil pemeriksaan · {{ ucfirst(str_replace('_',' ',$t->hasil_verifikasi)) }}
+    <p class="tebal">Hasil pemeriksaan · {{ $t->hasil_verifikasi === 'api_nyata' ? 'Skenario api' : ucfirst(str_replace('_',' ',$t->hasil_verifikasi)) }}
         {{ $t->tiketInduk?->nomor_tiket }}</p>
 @endif
 @if($t->lokasi_tidak_pasti)
-    <p class="peringatan-kerja">Lokasi dekat batas atau belum pasti. Periksa titik di lapangan.</p>
+    <p class="peringatan-kerja">Lokasi dekat batas atau belum pasti. Periksa titik latihan.</p>
 @endif
 @if($t->latitude !== null && $t->longitude !== null)
-    @include('internal.peta',['titik'=>[$t->latitude, $t->longitude]])
+    @include('internal.peta',['titik'=>[$t->latitude, $t->longitude], 'acuan'=>str_starts_with((string) $t->status_lokasi, 'latihan:')])
     <div class="sejajar titik-kerja">
         <div><strong>{{ $t->latitude }}, {{ $t->longitude }}</strong><small>{{ $t->akurasi_gps !== null ? 'Akurasi GPS ±'.$t->akurasi_gps.' m' : 'Akurasi GPS tidak tersedia' }}</small></div>
     </div>

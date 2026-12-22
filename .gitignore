@@ -315,3 +315,16 @@ node_modules/
 !/tests/jelajah.mjs
 !/GEOGRAFI.md
 /bootstrap/cache/*.php
+
+!/app/Services/KatalogAcuan.php
+!/app/Services/SinyalLatihan.php
+!/resources/js/acuan.js
+!/KOMPETISI.md
+!/relay/
+!/relay/package.json
+!/relay/package-lock.json
+!/relay/kirim.mjs
+!/relay/uji.mjs
+!/relay/penerima.mjs
+!/relay/README.md
+!/tests/acuan.php

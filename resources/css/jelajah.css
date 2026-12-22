@@ -97,3 +97,6 @@
     .jelajah.luas .medan { flex:1 1 18%; overflow:hidden; }
     .jelajah.luas .arah,.jelajah.luas .kunci-peta,.jelajah.luas .kredit-peta { display:none; }
 }
+
+.lokasi-acuan {position:absolute;top:16px;left:16px;z-index:500;display:flex;align-items:center;max-width:70%;gap:6px}
+.lokasi-acuan span:not(:empty) {background:white;color:#133e35;padding:8px;border-radius:8px;font-size:13px}

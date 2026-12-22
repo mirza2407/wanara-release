@@ -13,7 +13,7 @@
                 <small>{{ $t->nomor_tiket }} · {{ $t->created_at?->timezone('Asia/Jakarta')->locale('id')->translatedFormat('j M Y, H.i') ?? 'Waktu belum tersedia' }} WIB</small>
             </div>
             <div>{{ ucfirst(str_replace('_',' ',$t->jenis_temuan)) }}
-                <small>{{ $t->hasil_verifikasi ? 'Hasil · '.str_replace('_',' ',$t->hasil_verifikasi) : 'Belum diverifikasi' }}</small>
+                <small>{{ $t->hasil_verifikasi ? 'Hasil · '.($t->hasil_verifikasi === 'api_nyata' ? 'Skenario api' : str_replace('_',' ',$t->hasil_verifikasi)) : 'Belum diverifikasi' }}</small>
             </div>
             <div>@include('internal.status')</div>
             <a class="teks" href="{{ route('petugas.index',['tiket'=>$t->nomor_tiket]) }}">Buka tiket <x-ikon nama="right"/></a>

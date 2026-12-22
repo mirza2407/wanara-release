@@ -38,7 +38,7 @@ class TiketVerifikasiController extends Controller
         $tiketAktif?->load(['zona.siagaAktif', 'wisata:id,kode,nama', 'verifikator:id,nama', 'tiketInduk:id,nomor_tiket']);
         $tiketLainAktif = $tiketAktif && ! $tiketAktif->hasil_verifikasi
             ? LaporanAsap::where('status_tiket', '!=', 'selesai')->whereKeyNot($tiketAktif->id)
-                ->with('zona:id,nama')->latest('id')->get(['id', 'nomor_tiket', 'jenis_temuan', 'zona_id'])
+                ->with('zona:id,nama')->latest('id')->get(['id', 'nomor_tiket', 'jenis_temuan', 'zona_id', 'status_lokasi'])
             : collect();
 
         return view('petugas.index', compact('tikets', 'tiketAktif', 'tiketLainAktif'));
@@ -52,7 +52,7 @@ class TiketVerifikasiController extends Controller
         $this->transisi($request, $laporan, $layananLaporan, 'menuju_lokasi');
 
         return redirect()->route('petugas.index', ['tiket' => $laporan->nomor_tiket])
-            ->with('pesan', "Status diperbarui: Regu menuju lokasi laporan {$laporan->nomor_tiket}.");
+            ->with('pesan', "Respons latihan dicatat untuk {$laporan->nomor_tiket}.");
     }
 
     /**
@@ -80,8 +80,8 @@ class TiketVerifikasiController extends Controller
                     'jenis_siaran' => 'titik_api',
                     'zona_id' => $laporan->zona_id,
                     'kanal' => 'grup_petugas',
-                    'judul_pesan' => "TITIK API TERVERIFIKASI — {$laporan->label_lokasi}",
-                    'isi_pesan' => "Asap terverifikasi pada koordinat {$laporan->latitude}, {$laporan->longitude}. Warga dan wisatawan dalam radius 3 km diimbau menjauh.",
+                    'judul_pesan' => "[SIMULASI] Skenario api diperiksa",
+                    'isi_pesan' => "Catatan latihan internal. Tidak ada peringatan atau pengerahan bantuan.",
                     'disetujui_oleh' => auth()->id(),
                     'jumlah_penerima' => 0,
                     'adalah_simulasi' => true,
@@ -92,7 +92,7 @@ class TiketVerifikasiController extends Controller
         });
 
         $pesanHasil = match ($validated['hasil_verifikasi']) {
-            'api_nyata' => "Tiket {$laporan->nomor_tiket} diverifikasi sebagai API NYATA. Hasil dicatat untuk ditindaklanjuti.",
+            'api_nyata' => "Tiket {$laporan->nomor_tiket} masuk tahap penanganan latihan.",
             'bukan_api' => "Tiket {$laporan->nomor_tiket} ditandai BUKAN API. Laporan ditutup tanpa siaran.",
             'ganda' => "Tiket {$laporan->nomor_tiket} digabungkan ke tiket induk.",
             default => 'Verifikasi berhasil disimpan.',

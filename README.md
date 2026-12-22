@@ -1,4 +1,6 @@
-# WANARA 1.0 Beta
+# WANARA 1.0 Beta · RC04
+
+[Demonstrasi dan pembaruan dari RC03](KOMPETISI.md) · [Uji privat terpisah](relay/README.md)
 
 **Kode publik · Simulasi untuk evaluasi privat**
 
@@ -6,7 +8,7 @@ Pilih profil sesuai tujuan. Untuk hosting tim gunakan [panduan staging HTTPS](st
 
 WANARA membantu pengunjung kawasan Bromo mengenali informasi bahaya kebakaran, menyampaikan temuan asap atau api, dan mengikuti pemeriksaan petugas. Peta tujuan terpisah dari peta latihan dan tiket. Bahaya cuaca, riwayat, peringatan resmi, dan akses wisata punya arti berbeda. Ketiadaan data tidak berarti wilayah aman.
 
-**Gunakan data fiktif saja.** Profil CLI berjalan di komputer peninjau pada 127.0.0.1. [Pantauan RC03](GEOGRAFI.md) menampilkan batas acuan BPS untuk 30 desa dan relief Copernicus. Peta latihan berisi 30 bidang sintetis. Batas, posisi, laporan dan akun latihan tidak mewakili kondisi lapangan. Jangan gunakan untuk navigasi, respons darurat atau keputusan wisata. Ikuti pengumuman resmi.
+**Gunakan data fiktif saja.** Profil CLI berjalan di komputer peninjau pada 127.0.0.1. [Peta acuan](GEOGRAFI.md) menampilkan batas acuan BPS untuk 30 desa dan relief Copernicus. Peta latihan berisi 30 bidang sintetis. Batas, posisi, laporan dan akun latihan tidak mewakili kondisi lapangan. Jangan gunakan untuk navigasi, respons darurat atau keputusan wisata. Ikuti pengumuman resmi.
 
 ## Panduan peninjau
 
@@ -23,7 +25,7 @@ Paket ini mereproduksi alur aplikasi dengan data simulasi. Penelitian menggunaka
 
 | Peran | Alur |
 |---|---|
-| Pengunjung tanpa akun | Buka Pantauan, cari Argosari dan periksa identitas wilayah. Pilih Buka peta latihan untuk mencoba simulasi. Lapor dengan titik manual dan gambar sintetis opsional. Buka tautan status pribadi. |
+| Pengunjung tanpa akun | Buka Pantauan, cari Argosari dan periksa identitas wilayah. Pilih Buka peta latihan untuk mencoba simulasi. Lapor pada peta acuan dengan titik rekaan manual dan gambar sintetis opsional. Buka tautan status pribadi. |
 | Petugas disetujui | Lihat antrean bersama, buka tiket, periksa foto privat dan catat hasil verifikasi. |
 | Administrator | Tinjau ringkasan, setujui atau tolak pengajuan, periksa antrean, simpan draf terenkripsi dan simulasikan siaran. Riwayat membedakan simulasi. |
 
@@ -97,7 +99,7 @@ Bila pemasangan gagal, periksa ekstensi, akses tulis bootstrap/cache dan storage
 
 ## Batas operasional dan atribusi
 
-- Tidak ada prakiraan aktif, pelatihan atau inferensi ML. CDD dan FDI adalah indikator cuaca. Gerbang Phase 4-A tetap menahan keputusan dan pengiriman. Tidak ada akses Google, Telegram, Web Push, impor data, GPS aktual atau peringatan sungguhan. API riwayat mengembalikan 503 saat arsip terverifikasi tidak tersedia. Pemeriksaan hash tetap berlaku.
+- Tidak ada prakiraan aktif, pelatihan atau inferensi ML. CDD dan FDI adalah indikator cuaca. Gerbang Phase 4-A tetap menahan keputusan dan pengiriman. Aplikasi web tidak membuka koneksi Telegram, Web Push atau Google. GPS, impor dan peringatan resmi tetap dinonaktifkan. Relay uji privat bersifat opsional dan berjalan di luar aplikasi. API riwayat mengembalikan 503 saat arsip terverifikasi tidak tersedia. Pemeriksaan hash tetap berlaku.
 - Referensi penelitian meliputi Open-Meteo IFS, NASA FIRMS, BPBD, analisis Google Earth Engine, batas dengan atribut Lapak GIS 2024 dan POI [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) berlisensi ODbL. Tidak ada salinan data penelitian tersebut dalam paket. Batas acuan HDX dan relief lokal memiliki [sumber dan syarat tersendiri](GEOGRAFI.md). Periksa lisensi masing-masing sebelum distribusi, termasuk agregat dan turunan.
 - Lihat [inventaris dependensi](DEPENDENSI.md). Hak atas karya tim tetap pada pemegang hak masing-masing. Nama paket Composer mengikuti proyek asal untuk konsistensi lockfile. Pemasangan memakai dependensi terkunci. Codex membantu persiapan kandidat, dokumentasi dan pengujian otomatis.
 - Hosting terbatas pada profil staging dengan HTTPS, akses evaluator dan webroot `public/` saja. Profil produksi tidak didukung. Jangan meneruskan port demonstrasi ke internet.

@@ -1,6 +1,6 @@
 @php
     $sasaran = $t->nomor_tiket.' · '.$t->label_lokasi;
-    $dasar = 'Laporan warga · '.$temuan.' · '.$waktu.' WIB · '.str_replace('_',' ',$t->status_tiket);
+    $dasar = 'Laporan latihan · '.$temuan.' · '.$waktu.' WIB · '.str_replace('_',' ',$t->status_tiket);
     $awal = in_array($t->status_tiket, \App\Services\AntreanLaporan::PERLU, true);
 @endphp
 @unless(session('mode_demo'))
@@ -15,13 +15,13 @@
         <details class="buka-kerja" @if(!$awal || $errors->any()) open @endif>
             <summary>Verifikasi lapangan</summary>
             <form method="POST" action="{{ route('petugas.verifikasi',$t->nomor_tiket) }}" enctype="multipart/form-data" class="susun"
-                data-sasaran="{{ $sasaran }}" data-dasar="{{ $dasar }}. Pilih hasil sesuai pemeriksaan di lokasi." x-data="{ hasil: {{ Js::from(old('hasil_verifikasi', '')) }} }">
+                data-sasaran="{{ $sasaran }}" data-dasar="{{ $dasar }}. Pilih hasil untuk skenario latihan." x-data="{ hasil: {{ Js::from(old('hasil_verifikasi', '')) }} }">
                 @csrf
                 <input type="hidden" name="status_asal" value="{{ $t->status_tiket }}">
                 <label>Hasil pemeriksaan
                     <select required name="hasil_verifikasi" x-model="hasil">
                         <option value="">Pilih hasil</option>
-                        <option value="api_nyata">Api nyata</option>
+                        <option value="api_nyata">Api dalam latihan</option>
                         <option value="bukan_api">Bukan api</option>
                         <option value="ganda">Laporan ganda</option>
                     </select>
@@ -42,14 +42,14 @@
                     <small>JPG, PNG atau WebP hingga 5 MB. HEIC belum didukung. Hindari data pribadi.</small>
                 </label>
                 <button disabled :disabled="false" class="tombol utama" :data-akibat="{
-                    api_nyata: 'Api nyata akan tercatat sebagai hasil verifikasi. Tidak ada peringatan resmi atau pengiriman eksternal.',
+                    api_nyata: 'Api dalam latihan akan tercatat sebagai hasil verifikasi. Tidak ada peringatan resmi atau pengiriman eksternal.',
                     bukan_api: 'Tiket ditutup sebagai bukan api. Tidak ada siaran.',
                     ganda: 'Tiket ini ditutup dan dihubungkan dengan tiket induk yang dipilih.'
                 }[hasil]">Tinjau hasil</button>
             </form>
         </details>
     @elseif(in_array($t->status_tiket,['terverifikasi','ditangani'],true) && $t->hasil_verifikasi === 'api_nyata')
-        <form method="POST" action="{{ route('petugas.tandai-ditangani',$t->nomor_tiket) }}" data-sasaran="{{ $sasaran }}" data-dasar="{{ $dasar }} · Api nyata telah diverifikasi.">
+        <form method="POST" action="{{ route('petugas.tandai-ditangani',$t->nomor_tiket) }}" data-sasaran="{{ $sasaran }}" data-dasar="{{ $dasar }} · Api dalam latihan telah diverifikasi.">
             @csrf
             <input type="hidden" name="status_asal" value="{{ $t->status_tiket }}">
             <button disabled :disabled="false" class="tombol utama penuh" data-akibat="{{ $t->status_tiket === 'ditangani' ? 'Tiket akan ditutup. Status resmi wilayah tidak berubah.' : 'Tiket akan masuk tahap penanganan.' }}">{{ $t->status_tiket === 'ditangani' ? 'Tandai selesai' : 'Tandai ditangani' }}</button>

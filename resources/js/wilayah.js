@@ -22,10 +22,10 @@ function fiturPoiTerbit(fitur) {
     return Number.isFinite(lng) && Math.abs(lng) <= 180 && Number.isFinite(lat) && Math.abs(lat) <= 90;
 }
 
-export async function identifikasi(latitude, longitude, akurasi_gps) {
+export async function identifikasi(latitude, longitude, akurasi_gps, peta) {
     const hasil = await baca('/api/v1/locations/resolve', {
         method: 'POST',
-        body: JSON.stringify({ latitude, longitude, akurasi_gps }),
+        body: JSON.stringify({ latitude, longitude, akurasi_gps, peta }),
     });
     const data = hasil.data;
     const poi = data.poi_terdekat;
